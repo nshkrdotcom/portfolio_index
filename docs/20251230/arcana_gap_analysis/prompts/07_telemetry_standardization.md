@@ -1,29 +1,29 @@
 # Prompt 7: Telemetry Standardization Implementation
 
 ## Target Repositories
-- **portfolio_core**: `/home/home/p/g/n/portfolio_core`
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_core**: `../portfolio_core`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry/logger.ex
+../portfolio_index/arcana/lib/arcana/telemetry.ex
+../portfolio_index/arcana/lib/arcana/telemetry/logger.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex (search for :telemetry)
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex (search for :telemetry)
-/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/evaluation.ex (search for :telemetry)
+../portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex (search for :telemetry)
+../portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex (search for :telemetry)
+../portfolio_manager/lib/portfolio_manager/evaluation.ex (search for :telemetry)
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/06_telemetry.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/06_telemetry.md
 ```
 
 ---
@@ -32,7 +32,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: Telemetry Event Definitions (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/telemetry.ex`:
+Create `../portfolio_core/lib/portfolio_core/telemetry.ex`:
 
 ```elixir
 defmodule PortfolioCore.Telemetry do
@@ -106,13 +106,13 @@ defmodule PortfolioCore.Telemetry do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/telemetry_test.exs`
+**Test file**: `../portfolio_core/test/telemetry_test.exs`
 
 ---
 
 ### Task 2: Telemetry Logger (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry/logger.ex`:
+Create `../portfolio_index/lib/portfolio_index/telemetry/logger.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Telemetry.Logger do
@@ -176,13 +176,13 @@ defmodule PortfolioIndex.Telemetry.Logger do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/telemetry/logger_test.exs`
+**Test file**: `../portfolio_index/test/telemetry/logger_test.exs`
 
 ---
 
 ### Task 3: LLM Telemetry Enrichment (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry/llm.ex`:
+Create `../portfolio_index/lib/portfolio_index/telemetry/llm.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Telemetry.LLM do
@@ -219,13 +219,13 @@ defmodule PortfolioIndex.Telemetry.LLM do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/telemetry/llm_test.exs`
+**Test file**: `../portfolio_index/test/telemetry/llm_test.exs`
 
 ---
 
 ### Task 4: Embedder Telemetry (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry/embedder.ex`:
+Create `../portfolio_index/lib/portfolio_index/telemetry/embedder.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Telemetry.Embedder do
@@ -254,13 +254,13 @@ defmodule PortfolioIndex.Telemetry.Embedder do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/telemetry/embedder_test.exs`
+**Test file**: `../portfolio_index/test/telemetry/embedder_test.exs`
 
 ---
 
 ### Task 5: RAG Pipeline Telemetry (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry/rag.ex`:
+Create `../portfolio_index/lib/portfolio_index/telemetry/rag.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Telemetry.RAG do
@@ -317,13 +317,13 @@ defmodule PortfolioIndex.Telemetry.RAG do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/telemetry/rag_test.exs`
+**Test file**: `../portfolio_index/test/telemetry/rag_test.exs`
 
 ---
 
 ### Task 6: Vector Store Telemetry (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry/vector_store.ex`:
+Create `../portfolio_index/lib/portfolio_index/telemetry/vector_store.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Telemetry.VectorStore do
@@ -358,7 +358,7 @@ defmodule PortfolioIndex.Telemetry.VectorStore do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/telemetry/vector_store_test.exs`
+**Test file**: `../portfolio_index/test/telemetry/vector_store_test.exs`
 
 ---
 
@@ -366,17 +366,17 @@ end
 
 Update existing adapter files to use the new telemetry utilities. This involves modifying:
 
-1. `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/*.ex`
+1. `../portfolio_index/lib/portfolio_index/adapters/embedder/*.ex`
    - Wrap `embed/2` and `embed_batch/2` with `Telemetry.Embedder.span/2`
 
-2. `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/*.ex`
+2. `../portfolio_index/lib/portfolio_index/adapters/vector_store/*.ex`
    - Wrap `search/3` with `Telemetry.VectorStore.search_span/2`
    - Wrap `insert/4` with `Telemetry.VectorStore.insert_span/2`
 
-3. `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/llm/*.ex`
+3. `../portfolio_index/lib/portfolio_index/adapters/llm/*.ex`
    - Wrap `complete/2` with `Telemetry.LLM.span/2`
 
-4. `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/query_processor.ex` (from Prompt 1)
+4. `../portfolio_index/lib/portfolio_index/rag/query_processor.ex` (from Prompt 1)
    - Wrap each step with `Telemetry.RAG.step_span/3`
 
 ---
@@ -400,13 +400,13 @@ Before considering this prompt complete:
 
 ```bash
 # In portfolio_core
-cd /home/home/p/g/n/portfolio_core
+cd ../portfolio_core
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_index
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -417,14 +417,14 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_core
-Update `/home/home/p/g/n/portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioCore.Telemetry` - Telemetry event definitions and span utilities
 ```
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Telemetry.Logger` - Human-readable telemetry logger with one-line attach

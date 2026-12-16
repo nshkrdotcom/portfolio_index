@@ -1,33 +1,33 @@
 # Prompt 2: Document Management Schemas Implementation
 
 ## Target Repository
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/document.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/chunk.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/collection.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/schemas/document.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/schemas/chunk.ex
-/home/home/p/g/n/portfolio_index/arcana/priv/repo/migrations/*_create_arcana_*.exs
+../portfolio_index/arcana/lib/arcana/document.ex
+../portfolio_index/arcana/lib/arcana/chunk.ex
+../portfolio_index/arcana/lib/arcana/collection.ex
+../portfolio_index/arcana/lib/arcana/schemas/document.ex
+../portfolio_index/arcana/lib/arcana/schemas/chunk.ex
+../portfolio_index/arcana/priv/repo/migrations/*_create_arcana_*.exs
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/vector_store.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/embedder.ex
+../portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex
+../portfolio_core/lib/portfolio_core/ports/vector_store.ex
+../portfolio_core/lib/portfolio_core/ports/embedder.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/08_maintenance_and_documents.md
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/03_vector_store.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/08_maintenance_and_documents.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/03_vector_store.md
 ```
 
 ---
@@ -36,7 +36,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: Collection Ecto Schema
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/collection.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/collection.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.Collection do
@@ -82,13 +82,13 @@ defmodule PortfolioIndex.Schemas.Collection do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/collection_test.exs`
+**Test file**: `../portfolio_index/test/schemas/collection_test.exs`
 
 ---
 
 ### Task 2: Document Ecto Schema
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/document.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/document.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.Document do
@@ -150,13 +150,13 @@ defmodule PortfolioIndex.Schemas.Document do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/document_test.exs`
+**Test file**: `../portfolio_index/test/schemas/document_test.exs`
 
 ---
 
 ### Task 3: Chunk Ecto Schema with pgvector
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/chunk.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/chunk.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.Chunk do
@@ -209,13 +209,13 @@ defmodule PortfolioIndex.Schemas.Chunk do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/chunk_test.exs`
+**Test file**: `../portfolio_index/test/schemas/chunk_test.exs`
 
 ---
 
 ### Task 4: Database Migrations
 
-Create migration file `/home/home/p/g/n/portfolio_index/priv/repo/migrations/YYYYMMDDHHMMSS_create_portfolio_document_schemas.exs`:
+Create migration file `../portfolio_index/priv/repo/migrations/YYYYMMDDHHMMSS_create_portfolio_document_schemas.exs`:
 
 ```elixir
 defmodule PortfolioIndex.Repo.Migrations.CreatePortfolioDocumentSchemas do
@@ -294,7 +294,7 @@ end
 
 ### Task 5: Schema Query Helpers
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/queries.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/queries.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.Queries do
@@ -340,7 +340,7 @@ defmodule PortfolioIndex.Schemas.Queries do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/queries_test.exs`
+**Test file**: `../portfolio_index/test/schemas/queries_test.exs`
 
 ---
 
@@ -361,7 +361,7 @@ For each task:
 Before considering this prompt complete:
 
 ```bash
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -372,7 +372,7 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Schemas.Collection` - Ecto schema for document collections

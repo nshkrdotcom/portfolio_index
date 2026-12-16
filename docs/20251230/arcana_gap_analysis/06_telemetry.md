@@ -16,7 +16,7 @@ Arcana uses `:telemetry.span/3` consistently across all operations, automaticall
 - **Consistent metadata**: Start and stop events share metadata patterns
 - **Exception handling**: Automatic exception event emission with stack traces
 
-**Location**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry.ex`
+**Location**: `../portfolio_index/arcana/lib/arcana/telemetry.ex`
 
 ### 2. Event Categories
 
@@ -72,7 +72,7 @@ All agent steps emit `:start`, `:stop`, and `:exception` events:
 
 ### 3. Built-in Logger (`Arcana.Telemetry.Logger`)
 
-**Location**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry/logger.ex`
+**Location**: `../portfolio_index/arcana/lib/arcana/telemetry/logger.ex`
 
 Provides ready-to-use telemetry logging with:
 
@@ -95,7 +95,7 @@ Example output:
 
 ### PortfolioCore Telemetry
 
-**Location**: `/home/home/p/g/n/portfolio_core/lib/portfolio_core/telemetry.ex`
+**Location**: `../portfolio_core/lib/portfolio_core/telemetry.ex`
 
 #### Capabilities:
 1. **`with_span` macro**: Wraps operations with start/stop/exception events
@@ -118,7 +118,7 @@ Example output:
 
 ### PortfolioIndex Telemetry
 
-**Location**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry.ex`
+**Location**: `../portfolio_index/lib/portfolio_index/telemetry.ex`
 
 #### Capabilities:
 1. **Supervisor-based**: Runs as part of application supervision tree
@@ -362,13 +362,13 @@ Individual adapters emit events via `:telemetry.execute/3`:
 ## Appendix: File Locations
 
 ### Arcana Files
-- `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry.ex`
-- `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry/logger.ex`
-- `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent.ex` (telemetry usage)
-- `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/llm.ex` (telemetry usage)
+- `../portfolio_index/arcana/lib/arcana/telemetry.ex`
+- `../portfolio_index/arcana/lib/arcana/telemetry/logger.ex`
+- `../portfolio_index/arcana/lib/arcana/agent.ex` (telemetry usage)
+- `../portfolio_index/arcana/lib/arcana/llm.ex` (telemetry usage)
 
 ### Portfolio Files
-- `/home/home/p/g/n/portfolio_core/lib/portfolio_core/telemetry.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex` (example adapter)
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex` (example strategy)
+- `../portfolio_core/lib/portfolio_core/telemetry.ex`
+- `../portfolio_index/lib/portfolio_index/telemetry.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex` (example adapter)
+- `../portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex` (example strategy)

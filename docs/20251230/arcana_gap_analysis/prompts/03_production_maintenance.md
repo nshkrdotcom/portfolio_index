@@ -1,33 +1,33 @@
 # Prompt 3: Production Maintenance Implementation
 
 ## Target Repositories
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
-- **portfolio_manager**: `/home/home/p/g/n/portfolio_manager`
+- **portfolio_index**: `../portfolio_index`
+- **portfolio_manager**: `../portfolio_manager`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/maintenance.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.install.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.gen.embedding_migration.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/reembedder.ex
+../portfolio_index/arcana/lib/arcana/maintenance.ex
+../portfolio_index/arcana/lib/mix/tasks/arcana.install.ex
+../portfolio_index/arcana/lib/mix/tasks/arcana.gen.embedding_migration.ex
+../portfolio_index/arcana/lib/arcana/reembedder.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/instructor.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/embedder.ex
-/home/home/p/g/n/portfolio_index/mix.exs
+../portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex
+../portfolio_index/lib/portfolio_index/adapters/embedder/instructor.ex
+../portfolio_core/lib/portfolio_core/ports/embedder.ex
+../portfolio_index/mix.exs
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/07_mix_tasks.md
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/08_maintenance_and_documents.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/07_mix_tasks.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/08_maintenance_and_documents.md
 ```
 
 ---
@@ -36,7 +36,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: Maintenance Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/maintenance.ex`:
+Create `../portfolio_index/lib/portfolio_index/maintenance.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Maintenance do
@@ -106,13 +106,13 @@ defmodule PortfolioIndex.Maintenance do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/maintenance_test.exs`
+**Test file**: `../portfolio_index/test/maintenance_test.exs`
 
 ---
 
 ### Task 2: Install Mix Task (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/mix/tasks/portfolio.install.ex`:
+Create `../portfolio_index/lib/mix/tasks/portfolio.install.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Install do
@@ -145,13 +145,13 @@ defmodule Mix.Tasks.Portfolio.Install do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/mix/tasks/portfolio.install_test.exs`
+**Test file**: `../portfolio_index/test/mix/tasks/portfolio.install_test.exs`
 
 ---
 
 ### Task 3: Embedding Migration Generator (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/mix/tasks/portfolio.gen.embedding_migration.ex`:
+Create `../portfolio_index/lib/mix/tasks/portfolio.gen.embedding_migration.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Gen.EmbeddingMigration do
@@ -180,13 +180,13 @@ defmodule Mix.Tasks.Portfolio.Gen.EmbeddingMigration do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/mix/tasks/portfolio.gen.embedding_migration_test.exs`
+**Test file**: `../portfolio_index/test/mix/tasks/portfolio.gen.embedding_migration_test.exs`
 
 ---
 
 ### Task 4: Re-embed Mix Task (portfolio_manager)
 
-Create `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.reembed.ex`:
+Create `../portfolio_manager/lib/mix/tasks/portfolio.reembed.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Reembed do
@@ -221,13 +221,13 @@ defmodule Mix.Tasks.Portfolio.Reembed do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_manager/test/mix/tasks/portfolio.reembed_test.exs`
+**Test file**: `../portfolio_manager/test/mix/tasks/portfolio.reembed_test.exs`
 
 ---
 
 ### Task 5: Diagnostics Mix Task (portfolio_manager)
 
-Create `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.diagnostics.ex`:
+Create `../portfolio_manager/lib/mix/tasks/portfolio.diagnostics.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Diagnostics do
@@ -257,13 +257,13 @@ defmodule Mix.Tasks.Portfolio.Diagnostics do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_manager/test/mix/tasks/portfolio.diagnostics_test.exs`
+**Test file**: `../portfolio_manager/test/mix/tasks/portfolio.diagnostics_test.exs`
 
 ---
 
 ### Task 6: Progress Reporter Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/maintenance/progress.ex`:
+Create `../portfolio_index/lib/portfolio_index/maintenance/progress.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Maintenance.Progress do
@@ -300,7 +300,7 @@ defmodule PortfolioIndex.Maintenance.Progress do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/maintenance/progress_test.exs`
+**Test file**: `../portfolio_index/test/maintenance/progress_test.exs`
 
 ---
 
@@ -323,13 +323,13 @@ Before considering this prompt complete:
 
 ```bash
 # In portfolio_index
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_manager
-cd /home/home/p/g/n/portfolio_manager
+cd ../portfolio_manager
 mix test
 mix credo --strict
 mix dialyzer
@@ -340,7 +340,7 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Maintenance` - Production maintenance utilities (reembed, diagnostics, retry)
@@ -350,7 +350,7 @@ Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.
 ```
 
 ### portfolio_manager
-Update `/home/home/p/g/n/portfolio_manager/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_manager/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `mix portfolio.reembed` - Re-embed documents with current embedding model

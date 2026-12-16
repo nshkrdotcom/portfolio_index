@@ -12,7 +12,7 @@ Arcana provides a unified, Ecto-backed document management system with built-in 
 
 ### Maintenance Features
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/maintenance.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/maintenance.ex`
 
 Arcana provides production-ready maintenance functions callable from releases:
 
@@ -34,7 +34,7 @@ Arcana provides production-ready maintenance functions callable from releases:
 
 ### Rewriters
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/rewriters.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/rewriters.ex`
 
 LLM-based query rewriting helpers:
 
@@ -57,7 +57,7 @@ LLM-based query rewriting helpers:
 
 ### Parser
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/parser.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/parser.ex`
 
 File parsing with format detection:
 
@@ -76,7 +76,7 @@ File parsing with format detection:
 
 ### Document Model
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/document.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/document.ex`
 
 Ecto schema for documents:
 
@@ -105,7 +105,7 @@ Key features:
 
 ### Collection Model
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/collection.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/collection.ex`
 
 Ecto schema for document collections:
 
@@ -126,7 +126,7 @@ Key features:
 
 ### Chunk Model
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/chunk.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/chunk.ex`
 
 Ecto schema for vector chunks:
 
@@ -150,7 +150,7 @@ Key features:
 
 ### Main Module Integration
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana.ex`
+**File**: `../portfolio_index/arcana/lib/arcana.ex`
 
 Unified API with:
 - `ingest/2` and `ingest_file/2` for document ingestion
@@ -168,7 +168,7 @@ Unified API with:
 
 ### portfolio_core
 
-**DocumentStore Port** (`/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/document_store.ex`):
+**DocumentStore Port** (`../portfolio_core/lib/portfolio_core/ports/document_store.ex`):
 - Behaviour definition only (no implementation)
 - CRUD operations: `store`, `get`, `delete`, `list`
 - Metadata search via `search_metadata`
@@ -176,27 +176,27 @@ Unified API with:
 
 ### portfolio_index
 
-**DocumentStore Postgres Adapter** (`/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/document_store/postgres.ex`):
+**DocumentStore Postgres Adapter** (`../portfolio_index/lib/portfolio_index/adapters/document_store/postgres.ex`):
 - Raw SQL-based implementation
 - Content-addressable storage (SHA256 hashing)
 - Store namespace isolation via `store_id`
 - No Ecto schema (uses raw Postgrex queries)
 - Additional helpers: `exists_by_hash?`, `get_by_hash`
 
-**Ingestion Pipeline** (`/home/home/p/g/n/portfolio_index/lib/portfolio_index/pipelines/ingestion.ex`):
+**Ingestion Pipeline** (`../portfolio_index/lib/portfolio_index/pipelines/ingestion.ex`):
 - Broadway-based file processing
 - FileProducer for file discovery
 - Basic file type detection
 - Chunking integration with Recursive chunker
 - No document status tracking
 
-**Embedding Pipeline** (`/home/home/p/g/n/portfolio_index/lib/portfolio_index/pipelines/embedding.ex`):
+**Embedding Pipeline** (`../portfolio_index/lib/portfolio_index/pipelines/embedding.ex`):
 - Broadway-based embedding generation
 - ETS-based internal queuing
 - Rate limiting via Hammer
 - Batch storage to vector store
 
-**Chunker** (`/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/chunker/recursive.ex`):
+**Chunker** (`../portfolio_index/lib/portfolio_index/adapters/chunker/recursive.ex`):
 - Format-aware splitting (17+ formats via Separators module)
 - Configurable size function (character or token-based)
 - Overlap support
@@ -204,14 +204,14 @@ Unified API with:
 
 ### portfolio_manager
 
-**RAG Module** (`/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/rag.ex`):
+**RAG Module** (`../portfolio_manager/lib/portfolio_manager/rag.ex`):
 - Strategy-based retrieval (hybrid, self_rag, graph_rag, agentic)
 - Manifest-driven configuration
 - Basic streaming support (`stream_query`, `stream_search`)
 - Repository indexing (`index_repo`)
 - No query rewriting
 
-**Pipeline Module** (`/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/pipeline.ex`):
+**Pipeline Module** (`../portfolio_manager/lib/portfolio_manager/pipeline.ex`):
 - DAG-based orchestration
 - Dependency resolution
 - Parallel execution

@@ -1,31 +1,31 @@
 # Prompt 5: Embedder Enhancements Implementation
 
 ## Target Repository
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/embedder.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/embedder/local.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/embedder/openai.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/config.ex
+../portfolio_index/arcana/lib/arcana/embedder.ex
+../portfolio_index/arcana/lib/arcana/embedder/local.ex
+../portfolio_index/arcana/lib/arcana/embedder/openai.ex
+../portfolio_index/arcana/lib/arcana/config.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/embedder.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/instructor.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/ollama.ex
+../portfolio_core/lib/portfolio_core/ports/embedder.ex
+../portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex
+../portfolio_index/lib/portfolio_index/adapters/embedder/instructor.ex
+../portfolio_index/lib/portfolio_index/adapters/embedder/ollama.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/02_embedder_system.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/02_embedder_system.md
 ```
 
 ---
@@ -34,7 +34,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: OpenAI Embedder Adapter
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/openai.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/embedder/openai.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.Embedder.OpenAI do
@@ -87,13 +87,13 @@ defmodule PortfolioIndex.Adapters.Embedder.OpenAI do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/embedder/openai_test.exs`
+**Test file**: `../portfolio_index/test/adapters/embedder/openai_test.exs`
 
 ---
 
 ### Task 2: Local Bumblebee Embedder Adapter
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/bumblebee.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/embedder/bumblebee.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.Embedder.Bumblebee do
@@ -161,13 +161,13 @@ defmodule PortfolioIndex.Adapters.Embedder.Bumblebee do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/embedder/bumblebee_test.exs`
+**Test file**: `../portfolio_index/test/adapters/embedder/bumblebee_test.exs`
 
 ---
 
 ### Task 3: Custom Function Embedder
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/function.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/embedder/function.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.Embedder.Function do
@@ -215,13 +215,13 @@ defmodule PortfolioIndex.Adapters.Embedder.Function do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/embedder/function_test.exs`
+**Test file**: `../portfolio_index/test/adapters/embedder/function_test.exs`
 
 ---
 
 ### Task 4: Model Dimension Registry
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/embedder/registry.ex`:
+Create `../portfolio_index/lib/portfolio_index/embedder/registry.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Embedder.Registry do
@@ -278,13 +278,13 @@ defmodule PortfolioIndex.Embedder.Registry do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/embedder/registry_test.exs`
+**Test file**: `../portfolio_index/test/embedder/registry_test.exs`
 
 ---
 
 ### Task 5: Unified Embedder Configuration
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/embedder/config.ex`:
+Create `../portfolio_index/lib/portfolio_index/embedder/config.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Embedder.Config do
@@ -341,7 +341,7 @@ defmodule PortfolioIndex.Embedder.Config do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/embedder/config_test.exs`
+**Test file**: `../portfolio_index/test/embedder/config_test.exs`
 
 ---
 
@@ -349,7 +349,7 @@ end
 
 Update the existing embedder adapters to support dimension auto-detection:
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/embedder/dimension_detector.ex`:
+Create `../portfolio_index/lib/portfolio_index/embedder/dimension_detector.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Embedder.DimensionDetector do
@@ -385,7 +385,7 @@ defmodule PortfolioIndex.Embedder.DimensionDetector do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/embedder/dimension_detector_test.exs`
+**Test file**: `../portfolio_index/test/embedder/dimension_detector_test.exs`
 
 ---
 
@@ -408,7 +408,7 @@ For each task:
 Before considering this prompt complete:
 
 ```bash
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -419,7 +419,7 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Adapters.Embedder.OpenAI` - OpenAI text-embedding API adapter

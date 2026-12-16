@@ -1,41 +1,41 @@
 # Prompt 1: Query Processing Pipeline Implementation
 
 ## Target Repositories
-- **portfolio_core**: `/home/home/p/g/n/portfolio_core`
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_core**: `../portfolio_core`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/context.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/rewriter.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/rewriter/llm.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/expander.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/expander/llm.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/decomposer.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/decomposer/llm.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/rewriters.ex
+../portfolio_index/arcana/lib/arcana/agent.ex
+../portfolio_index/arcana/lib/arcana/agent/context.ex
+../portfolio_index/arcana/lib/arcana/agent/rewriter.ex
+../portfolio_index/arcana/lib/arcana/agent/rewriter/llm.ex
+../portfolio_index/arcana/lib/arcana/agent/expander.ex
+../portfolio_index/arcana/lib/arcana/agent/expander/llm.ex
+../portfolio_index/arcana/lib/arcana/agent/decomposer.ex
+../portfolio_index/arcana/lib/arcana/agent/decomposer/llm.ex
+../portfolio_index/arcana/lib/arcana/rewriters.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/llm.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/reranker.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategy.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex
-/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/generation.ex
+../portfolio_core/lib/portfolio_core/ports/llm.ex
+../portfolio_core/lib/portfolio_core/ports/reranker.ex
+../portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex
+../portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex
+../portfolio_index/lib/portfolio_index/rag/strategy.ex
+../portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex
+../portfolio_manager/lib/portfolio_manager/generation.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/01_agent_system.md
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/05_llm_integration.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/01_agent_system.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/05_llm_integration.md
 ```
 
 ---
@@ -44,7 +44,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: Pipeline Context Struct (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/pipeline/context.ex`:
+Create `../portfolio_index/lib/portfolio_index/rag/pipeline/context.ex`:
 
 ```elixir
 defmodule PortfolioIndex.RAG.Pipeline.Context do
@@ -116,13 +116,13 @@ defmodule PortfolioIndex.RAG.Pipeline.Context do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/rag/pipeline/context_test.exs`
+**Test file**: `../portfolio_index/test/rag/pipeline/context_test.exs`
 
 ---
 
 ### Task 2: Query Rewriter Port (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/query_rewriter.ex`:
+Create `../portfolio_core/lib/portfolio_core/ports/query_rewriter.ex`:
 
 ```elixir
 defmodule PortfolioCore.Ports.QueryRewriter do
@@ -143,13 +143,13 @@ defmodule PortfolioCore.Ports.QueryRewriter do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/ports/query_rewriter_test.exs`
+**Test file**: `../portfolio_core/test/ports/query_rewriter_test.exs`
 
 ---
 
 ### Task 3: Query Rewriter LLM Adapter (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/query_rewriter/llm.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/query_rewriter/llm.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.QueryRewriter.LLM do
@@ -174,13 +174,13 @@ defmodule PortfolioIndex.Adapters.QueryRewriter.LLM do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/query_rewriter/llm_test.exs`
+**Test file**: `../portfolio_index/test/adapters/query_rewriter/llm_test.exs`
 
 ---
 
 ### Task 4: Query Expander Port (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/query_expander.ex`:
+Create `../portfolio_core/lib/portfolio_core/ports/query_expander.ex`:
 
 ```elixir
 defmodule PortfolioCore.Ports.QueryExpander do
@@ -199,13 +199,13 @@ defmodule PortfolioCore.Ports.QueryExpander do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/ports/query_expander_test.exs`
+**Test file**: `../portfolio_core/test/ports/query_expander_test.exs`
 
 ---
 
 ### Task 5: Query Expander LLM Adapter (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/query_expander/llm.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/query_expander/llm.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.QueryExpander.LLM do
@@ -229,13 +229,13 @@ defmodule PortfolioIndex.Adapters.QueryExpander.LLM do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/query_expander/llm_test.exs`
+**Test file**: `../portfolio_index/test/adapters/query_expander/llm_test.exs`
 
 ---
 
 ### Task 6: Query Decomposer Port (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/query_decomposer.ex`:
+Create `../portfolio_core/lib/portfolio_core/ports/query_decomposer.ex`:
 
 ```elixir
 defmodule PortfolioCore.Ports.QueryDecomposer do
@@ -254,13 +254,13 @@ defmodule PortfolioCore.Ports.QueryDecomposer do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/ports/query_decomposer_test.exs`
+**Test file**: `../portfolio_core/test/ports/query_decomposer_test.exs`
 
 ---
 
 ### Task 7: Query Decomposer LLM Adapter (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/query_decomposer/llm.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/query_decomposer/llm.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.QueryDecomposer.LLM do
@@ -286,13 +286,13 @@ defmodule PortfolioIndex.Adapters.QueryDecomposer.LLM do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/query_decomposer/llm_test.exs`
+**Test file**: `../portfolio_index/test/adapters/query_decomposer/llm_test.exs`
 
 ---
 
 ### Task 8: Query Processor Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/query_processor.ex`:
+Create `../portfolio_index/lib/portfolio_index/rag/query_processor.ex`:
 
 ```elixir
 defmodule PortfolioIndex.RAG.QueryProcessor do
@@ -320,7 +320,7 @@ defmodule PortfolioIndex.RAG.QueryProcessor do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/rag/query_processor_test.exs`
+**Test file**: `../portfolio_index/test/rag/query_processor_test.exs`
 
 ---
 
@@ -342,13 +342,13 @@ Before considering this prompt complete:
 
 ```bash
 # In portfolio_core
-cd /home/home/p/g/n/portfolio_core
+cd ../portfolio_core
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_index
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -359,7 +359,7 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_core
-Update `/home/home/p/g/n/portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioCore.Ports.QueryRewriter` behaviour for query cleaning
@@ -368,7 +368,7 @@ Update `/home/home/p/g/n/portfolio_core/CHANGELOG.md` - add entry to version 0.3
 ```
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.RAG.Pipeline.Context` struct for pipeline state tracking

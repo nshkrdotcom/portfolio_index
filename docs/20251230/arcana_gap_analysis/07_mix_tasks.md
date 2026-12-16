@@ -5,7 +5,7 @@ This document analyzes the mix tasks in Arcana and compares them against the por
 ## Arcana Mix Tasks
 
 ### 1. `mix arcana.install`
-**File:** `/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.install.ex`
+**File:** `../portfolio_index/arcana/lib/mix/tasks/arcana.install.ex`
 
 A comprehensive installation task that sets up Arcana in a Phoenix application.
 
@@ -25,7 +25,7 @@ A comprehensive installation task that sets up Arcana in a Phoenix application.
 - `--repo` - Specify custom repo module
 
 ### 2. `mix arcana.gen.embedding_migration`
-**File:** `/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.gen.embedding_migration.ex`
+**File:** `../portfolio_index/arcana/lib/mix/tasks/arcana.gen.embedding_migration.ex`
 
 Generates a migration for updating vector column dimensions when switching embedding models.
 
@@ -39,7 +39,7 @@ Generates a migration for updating vector column dimensions when switching embed
 - `--dimensions` - Override auto-detected dimensions
 
 ### 3. `mix arcana.reembed`
-**File:** `/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.reembed.ex`
+**File:** `../portfolio_index/arcana/lib/mix/tasks/arcana.reembed.ex`
 
 Re-embeds all documents with the current embedding configuration.
 
@@ -55,7 +55,7 @@ Re-embeds all documents with the current embedding configuration.
 - `--quiet` - Suppress progress output
 
 ### 4. `mix arcana.eval.generate`
-**File:** `/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.eval.generate.ex`
+**File:** `../portfolio_index/arcana/lib/mix/tasks/arcana.eval.generate.ex`
 
 Generates synthetic test cases for retrieval evaluation.
 
@@ -71,7 +71,7 @@ Generates synthetic test cases for retrieval evaluation.
 - `--collection` - Limit to specific collection
 
 ### 5. `mix arcana.eval.run`
-**File:** `/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.eval.run.ex`
+**File:** `../portfolio_index/arcana/lib/mix/tasks/arcana.eval.run.ex`
 
 Runs retrieval evaluation and reports metrics.
 
@@ -97,7 +97,7 @@ Runs retrieval evaluation and reports metrics.
 ### PortfolioManager Tasks
 
 #### 1. `mix portfolio.index`
-**File:** `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.index.ex`
+**File:** `../portfolio_manager/lib/mix/tasks/portfolio.index.ex`
 
 Indexes a repository for RAG queries.
 
@@ -111,7 +111,7 @@ Indexes a repository for RAG queries.
 - `--extensions` - File extensions to include (default: .ex,.exs,.md)
 
 #### 2. `mix portfolio.search`
-**File:** `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.search.ex`
+**File:** `../portfolio_manager/lib/mix/tasks/portfolio.search.ex`
 
 Searches portfolio content using RAG retrieval.
 
@@ -126,7 +126,7 @@ Searches portfolio content using RAG retrieval.
 - `--k` - Number of results (default: 10)
 
 #### 3. `mix portfolio.graph`
-**File:** `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.graph.ex`
+**File:** `../portfolio_manager/lib/mix/tasks/portfolio.graph.ex`
 
 Graph operations for portfolio analysis.
 
@@ -140,7 +140,7 @@ Graph operations for portfolio analysis.
 - `--language` - Dependency language
 
 #### 4. `mix portfolio.ask`
-**File:** `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.ask.ex`
+**File:** `../portfolio_manager/lib/mix/tasks/portfolio.ask.ex`
 
 Ask questions using RAG.
 
@@ -158,7 +158,7 @@ Ask questions using RAG.
 ### PortfolioCoder Tasks
 
 #### 1. `mix code.index`
-**File:** `/home/home/p/g/n/portfolio_coder/lib/mix/tasks/code.index.ex`
+**File:** `../portfolio_coder/lib/mix/tasks/code.index.ex`
 
 Indexes a code repository for semantic search.
 
@@ -173,7 +173,7 @@ Indexes a code repository for semantic search.
 - `--exclude` - Patterns to exclude
 
 #### 2. `mix code.search`
-**File:** `/home/home/p/g/n/portfolio_coder/lib/mix/tasks/code.search.ex`
+**File:** `../portfolio_coder/lib/mix/tasks/code.search.ex`
 
 Searches indexed code repositories.
 
@@ -189,7 +189,7 @@ Searches indexed code repositories.
 - `--file` - File pattern filter
 
 #### 3. `mix code.ask`
-**File:** `/home/home/p/g/n/portfolio_coder/lib/mix/tasks/code.ask.ex`
+**File:** `../portfolio_coder/lib/mix/tasks/code.ask.ex`
 
 Ask questions about indexed code.
 
@@ -202,7 +202,7 @@ Ask questions about indexed code.
 - `--stream` - Stream response
 
 #### 4. `mix code.deps`
-**File:** `/home/home/p/g/n/portfolio_coder/lib/mix/tasks/code.deps.ex`
+**File:** `../portfolio_coder/lib/mix/tasks/code.deps.ex`
 
 Analyze code dependencies.
 

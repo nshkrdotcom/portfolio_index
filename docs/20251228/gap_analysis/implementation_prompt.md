@@ -11,53 +11,53 @@
 Before implementing, read and understand these files:
 
 ### Gap Analysis
-- `/home/home/p/g/n/portfolio_index/docs/20251228/gap_analysis/gap_analysis.md`
+- `../portfolio_index/docs/20251228/gap_analysis/gap_analysis.md`
 
 ### Current Adapter Implementations
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/chunker/recursive.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/graph_store/neo4j.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/graph_store/neo4j/schema.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/gemini.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/open_ai.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/llm/gemini.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/llm/open_ai.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/document_store/postgres.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/chunker/recursive.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/graph_store/neo4j.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/graph_store/neo4j/schema.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/embedder/gemini.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/embedder/open_ai.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/llm/gemini.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/llm/open_ai.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/document_store/postgres.ex`
 
 ### RAG Strategy Implementations
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategy.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/hybrid.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/graph_rag.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/self_rag.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/adapter_resolver.ex`
+- `../portfolio_index/lib/portfolio_index/rag/strategy.ex`
+- `../portfolio_index/lib/portfolio_index/rag/strategies/hybrid.ex`
+- `../portfolio_index/lib/portfolio_index/rag/strategies/graph_rag.ex`
+- `../portfolio_index/lib/portfolio_index/rag/strategies/self_rag.ex`
+- `../portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex`
+- `../portfolio_index/lib/portfolio_index/rag/adapter_resolver.ex`
 
 ### Pipeline Implementations
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/pipelines/ingestion.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/pipelines/embedding.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/pipelines/producers/file_producer.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/pipelines/producers/ets_producer.ex`
+- `../portfolio_index/lib/portfolio_index/pipelines/ingestion.ex`
+- `../portfolio_index/lib/portfolio_index/pipelines/embedding.ex`
+- `../portfolio_index/lib/portfolio_index/pipelines/producers/file_producer.ex`
+- `../portfolio_index/lib/portfolio_index/pipelines/producers/ets_producer.ex`
 
 ### Core Application Files
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/application.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/repo.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry.ex`
-- `/home/home/p/g/n/portfolio_index/mix.exs`
-- `/home/home/p/g/n/portfolio_index/README.md`
+- `../portfolio_index/lib/portfolio_index.ex`
+- `../portfolio_index/lib/portfolio_index/application.ex`
+- `../portfolio_index/lib/portfolio_index/repo.ex`
+- `../portfolio_index/lib/portfolio_index/telemetry.ex`
+- `../portfolio_index/mix.exs`
+- `../portfolio_index/README.md`
 
 ### PortfolioCore Port Definitions
-- `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/chunker.ex`
-- `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/embedder.ex`
-- `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/vector_store.ex`
-- `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/graph_store.ex`
-- `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/reranker.ex`
-- `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/llm.ex`
+- `../portfolio_core/lib/portfolio_core/ports/chunker.ex`
+- `../portfolio_core/lib/portfolio_core/ports/embedder.ex`
+- `../portfolio_core/lib/portfolio_core/ports/vector_store.ex`
+- `../portfolio_core/lib/portfolio_core/ports/graph_store.ex`
+- `../portfolio_core/lib/portfolio_core/ports/reranker.ex`
+- `../portfolio_core/lib/portfolio_core/ports/llm.ex`
 
 ### Architecture Context
-- `/home/home/p/g/n/portfolio_manager/docs/20251226/ecosystem design docs/01_rag_ex_review.md`
-- `/home/home/p/g/n/portfolio_manager/docs/20251228/architecture-overview/gap-analysis.md`
+- `../portfolio_manager/docs/20251226/ecosystem design docs/01_rag_ex_review.md`
+- `../portfolio_manager/docs/20251228/architecture-overview/gap-analysis.md`
 
 ---
 
@@ -549,12 +549,12 @@ All of the following must pass before completion:
 
 ### Version Bump Instructions
 
-1. Update `@version` in `/home/home/p/g/n/portfolio_index/mix.exs`:
+1. Update `@version` in `../portfolio_index/mix.exs`:
    ```elixir
    @version "0.3.0"
    ```
 
-2. Update version in `/home/home/p/g/n/portfolio_index/README.md`:
+2. Update version in `../portfolio_index/README.md`:
    - Installation section: `{:portfolio_index, "~> 0.3.0"}`
    - Any other version references
 

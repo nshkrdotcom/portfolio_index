@@ -1,44 +1,44 @@
 # Prompt 8: Collection Selector & Self-Correction Implementation
 
 ## Target Repositories
-- **portfolio_core**: `/home/home/p/g/n/portfolio_core`
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_core**: `../portfolio_core`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/context.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/selector.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/selector/llm.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/searcher.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/searcher/arcana.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/answerer.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/answerer/llm.ex
+../portfolio_index/arcana/lib/arcana/agent.ex
+../portfolio_index/arcana/lib/arcana/agent/context.ex
+../portfolio_index/arcana/lib/arcana/agent/selector.ex
+../portfolio_index/arcana/lib/arcana/agent/selector/llm.ex
+../portfolio_index/arcana/lib/arcana/agent/searcher.ex
+../portfolio_index/arcana/lib/arcana/agent/searcher/arcana.ex
+../portfolio_index/arcana/lib/arcana/agent/answerer.ex
+../portfolio_index/arcana/lib/arcana/agent/answerer/llm.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategy.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/self_rag.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/reranker.ex
+../portfolio_index/lib/portfolio_index/rag/strategy.ex
+../portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex
+../portfolio_index/lib/portfolio_index/rag/strategies/self_rag.ex
+../portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex
+../portfolio_core/lib/portfolio_core/ports/reranker.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/01_agent_system.md
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/05_llm_integration.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/01_agent_system.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/05_llm_integration.md
 ```
 
 ### Prerequisite - Pipeline Context (from Prompt 1)
 This prompt depends on the Pipeline Context from Prompt 1:
 ```
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/pipeline/context.ex
+../portfolio_index/lib/portfolio_index/rag/pipeline/context.ex
 ```
 
 ---
@@ -47,7 +47,7 @@ This prompt depends on the Pipeline Context from Prompt 1:
 
 ### Task 1: Collection Selector Port (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/collection_selector.ex`:
+Create `../portfolio_core/lib/portfolio_core/ports/collection_selector.ex`:
 
 ```elixir
 defmodule PortfolioCore.Ports.CollectionSelector do
@@ -81,13 +81,13 @@ defmodule PortfolioCore.Ports.CollectionSelector do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/ports/collection_selector_test.exs`
+**Test file**: `../portfolio_core/test/ports/collection_selector_test.exs`
 
 ---
 
 ### Task 2: Collection Selector LLM Adapter (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/collection_selector/llm.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/collection_selector/llm.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.CollectionSelector.LLM do
@@ -123,13 +123,13 @@ defmodule PortfolioIndex.Adapters.CollectionSelector.LLM do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/collection_selector/llm_test.exs`
+**Test file**: `../portfolio_index/test/adapters/collection_selector/llm_test.exs`
 
 ---
 
 ### Task 3: Deterministic Collection Selector (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/collection_selector/rule_based.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/collection_selector/rule_based.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.CollectionSelector.RuleBased do
@@ -166,13 +166,13 @@ defmodule PortfolioIndex.Adapters.CollectionSelector.RuleBased do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/collection_selector/rule_based_test.exs`
+**Test file**: `../portfolio_index/test/adapters/collection_selector/rule_based_test.exs`
 
 ---
 
 ### Task 4: Self-Correcting Search Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/self_correcting_search.ex`:
+Create `../portfolio_index/lib/portfolio_index/rag/self_correcting_search.ex`:
 
 ```elixir
 defmodule PortfolioIndex.RAG.SelfCorrectingSearch do
@@ -224,13 +224,13 @@ defmodule PortfolioIndex.RAG.SelfCorrectingSearch do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/rag/self_correcting_search_test.exs`
+**Test file**: `../portfolio_index/test/rag/self_correcting_search_test.exs`
 
 ---
 
 ### Task 5: Self-Correcting Answer Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/self_correcting_answer.ex`:
+Create `../portfolio_index/lib/portfolio_index/rag/self_correcting_answer.ex`:
 
 ```elixir
 defmodule PortfolioIndex.RAG.SelfCorrectingAnswer do
@@ -291,13 +291,13 @@ defmodule PortfolioIndex.RAG.SelfCorrectingAnswer do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/rag/self_correcting_answer_test.exs`
+**Test file**: `../portfolio_index/test/rag/self_correcting_answer_test.exs`
 
 ---
 
 ### Task 6: Reranker Integration Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/reranker.ex`:
+Create `../portfolio_index/lib/portfolio_index/rag/reranker.ex`:
 
 ```elixir
 defmodule PortfolioIndex.RAG.Reranker do
@@ -340,13 +340,13 @@ defmodule PortfolioIndex.RAG.Reranker do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/rag/reranker_test.exs`
+**Test file**: `../portfolio_index/test/rag/reranker_test.exs`
 
 ---
 
 ### Task 7: Enhanced Agentic Strategy (portfolio_index)
 
-Update `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex` to integrate all new components:
+Update `../portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex` to integrate all new components:
 
 ```elixir
 # Add these new functions to the existing Agentic strategy module:
@@ -374,7 +374,7 @@ Enables functional composition with pipe operator.
 def with_context(ctx)
 ```
 
-**Test file**: Update `/home/home/p/g/n/portfolio_index/test/rag/strategies/agentic_test.exs`
+**Test file**: Update `../portfolio_index/test/rag/strategies/agentic_test.exs`
 
 ---
 
@@ -398,13 +398,13 @@ Before considering this prompt complete:
 
 ```bash
 # In portfolio_core
-cd /home/home/p/g/n/portfolio_core
+cd ../portfolio_core
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_index
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -415,14 +415,14 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_core
-Update `/home/home/p/g/n/portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioCore.Ports.CollectionSelector` behaviour for query routing
 ```
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Adapters.CollectionSelector.LLM` - LLM-based collection routing

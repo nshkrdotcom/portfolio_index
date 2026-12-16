@@ -12,34 +12,34 @@ Before implementation, read these files in order:
 
 ### Architecture Documentation
 ```
-/home/home/p/g/n/portfolio_manager/docs/20251226/expert_architecture_review/00_executive_summary.md
-/home/home/p/g/n/portfolio_manager/docs/20251226/expert_architecture_review/01_beam_otp_architecture.md
-/home/home/p/g/n/portfolio_manager/docs/20251226/expert_architecture_review/02_hexagonal_core_design.md
-/home/home/p/g/n/portfolio_manager/docs/20251226/expert_architecture_review/03_multigraph_architecture.md
-/home/home/p/g/n/portfolio_manager/docs/20251226/expert_architecture_review/04_vector_embedding_systems.md
-/home/home/p/g/n/portfolio_manager/docs/20251226/expert_architecture_review/05_pipeline_orchestration.md
-/home/home/p/g/n/portfolio_manager/docs/20251226/expert_architecture_review/06_advanced_rag_patterns.md
-/home/home/p/g/n/portfolio_manager/docs/20251226/expert_architecture_review/07_data_modeling_schemas.md
-/home/home/p/g/n/portfolio_manager/docs/20251226/expert_architecture_review/08_security_observability.md
+../portfolio_manager/docs/20251226/expert_architecture_review/00_executive_summary.md
+../portfolio_manager/docs/20251226/expert_architecture_review/01_beam_otp_architecture.md
+../portfolio_manager/docs/20251226/expert_architecture_review/02_hexagonal_core_design.md
+../portfolio_manager/docs/20251226/expert_architecture_review/03_multigraph_architecture.md
+../portfolio_manager/docs/20251226/expert_architecture_review/04_vector_embedding_systems.md
+../portfolio_manager/docs/20251226/expert_architecture_review/05_pipeline_orchestration.md
+../portfolio_manager/docs/20251226/expert_architecture_review/06_advanced_rag_patterns.md
+../portfolio_manager/docs/20251226/expert_architecture_review/07_data_modeling_schemas.md
+../portfolio_manager/docs/20251226/expert_architecture_review/08_security_observability.md
 ```
 
 ### Original Design Context
 ```
-/home/home/p/g/n/portfolio_manager/docs/20251226/ecosystem design docs/00_overview.md
-/home/home/p/g/n/portfolio_manager/docs/20251226/ecosystem design docs/05_storage_graph_vector.md
-/home/home/p/g/n/portfolio_manager/docs/20251226/ecosystem design docs/06_pipeline_and_ops.md
+../portfolio_manager/docs/20251226/ecosystem design docs/00_overview.md
+../portfolio_manager/docs/20251226/ecosystem design docs/05_storage_graph_vector.md
+../portfolio_manager/docs/20251226/ecosystem design docs/06_pipeline_and_ops.md
 ```
 
 ### Portfolio Core Port Specifications
 ```
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/vector_store.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/graph_store.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/document_store.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/embedder.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/llm.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/chunker.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/retriever.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/reranker.ex
+../portfolio_core/lib/portfolio_core/ports/vector_store.ex
+../portfolio_core/lib/portfolio_core/ports/graph_store.ex
+../portfolio_core/lib/portfolio_core/ports/document_store.ex
+../portfolio_core/lib/portfolio_core/ports/embedder.ex
+../portfolio_core/lib/portfolio_core/ports/llm.ex
+../portfolio_core/lib/portfolio_core/ports/chunker.ex
+../portfolio_core/lib/portfolio_core/ports/retriever.ex
+../portfolio_core/lib/portfolio_core/ports/reranker.ex
 ```
 
 ---
@@ -66,7 +66,7 @@ Before implementation, read these files in order:
 ### 1. Project Setup
 
 ```bash
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix new . --module PortfolioIndex --app portfolio_index
 ```
 

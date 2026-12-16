@@ -1,30 +1,30 @@
 # Prompt 6: Vector Store Enhancements Implementation
 
 ## Target Repository
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/vector_store.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/vector_store/pgvector.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/vector_store/hnswlib.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/search.ex
+../portfolio_index/arcana/lib/arcana/vector_store.ex
+../portfolio_index/arcana/lib/arcana/vector_store/pgvector.ex
+../portfolio_index/arcana/lib/arcana/vector_store/hnswlib.ex
+../portfolio_index/arcana/lib/arcana/search.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/vector_store.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/qdrant.ex
+../portfolio_core/lib/portfolio_core/ports/vector_store.ex
+../portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex
+../portfolio_index/lib/portfolio_index/adapters/vector_store/qdrant.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/03_vector_store.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/03_vector_store.md
 ```
 
 ---
@@ -33,7 +33,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: In-Memory HNSWLib Adapter
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/memory.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/vector_store/memory.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.VectorStore.Memory do
@@ -113,13 +113,13 @@ defmodule PortfolioIndex.Adapters.VectorStore.Memory do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/vector_store/memory_test.exs`
+**Test file**: `../portfolio_index/test/adapters/vector_store/memory_test.exs`
 
 ---
 
 ### Task 2: Backend Override Pattern
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/vector_store/backend.ex`:
+Create `../portfolio_index/lib/portfolio_index/vector_store/backend.ex`:
 
 ```elixir
 defmodule PortfolioIndex.VectorStore.Backend do
@@ -179,13 +179,13 @@ defmodule PortfolioIndex.VectorStore.Backend do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/vector_store/backend_test.exs`
+**Test file**: `../portfolio_index/test/vector_store/backend_test.exs`
 
 ---
 
 ### Task 3: Auto Index Creation
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/vector_store/index_manager.ex`:
+Create `../portfolio_index/lib/portfolio_index/vector_store/index_manager.ex`:
 
 ```elixir
 defmodule PortfolioIndex.VectorStore.IndexManager do
@@ -230,13 +230,13 @@ defmodule PortfolioIndex.VectorStore.IndexManager do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/vector_store/index_manager_test.exs`
+**Test file**: `../portfolio_index/test/vector_store/index_manager_test.exs`
 
 ---
 
 ### Task 4: Collection Organization
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/vector_store/collections.ex`:
+Create `../portfolio_index/lib/portfolio_index/vector_store/collections.ex`:
 
 ```elixir
 defmodule PortfolioIndex.VectorStore.Collections do
@@ -283,7 +283,7 @@ defmodule PortfolioIndex.VectorStore.Collections do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/vector_store/collections_test.exs`
+**Test file**: `../portfolio_index/test/vector_store/collections_test.exs`
 
 ---
 
@@ -291,7 +291,7 @@ end
 
 Update the pgvector adapter to support soft deletion:
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/vector_store/soft_delete.ex`:
+Create `../portfolio_index/lib/portfolio_index/vector_store/soft_delete.ex`:
 
 ```elixir
 defmodule PortfolioIndex.VectorStore.SoftDelete do
@@ -332,13 +332,13 @@ defmodule PortfolioIndex.VectorStore.SoftDelete do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/vector_store/soft_delete_test.exs`
+**Test file**: `../portfolio_index/test/vector_store/soft_delete_test.exs`
 
 ---
 
 ### Task 6: Enhanced Search Options
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/vector_store/search.ex`:
+Create `../portfolio_index/lib/portfolio_index/vector_store/search.ex`:
 
 ```elixir
 defmodule PortfolioIndex.VectorStore.Search do
@@ -389,7 +389,7 @@ defmodule PortfolioIndex.VectorStore.Search do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/vector_store/search_test.exs`
+**Test file**: `../portfolio_index/test/vector_store/search_test.exs`
 
 ---
 
@@ -412,7 +412,7 @@ For each task:
 Before considering this prompt complete:
 
 ```bash
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -423,7 +423,7 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Adapters.VectorStore.Memory` - In-memory HNSWLib vector store

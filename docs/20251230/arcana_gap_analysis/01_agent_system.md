@@ -87,7 +87,7 @@ Arcana.Agent.new(question, llm: llm_fn)
 
 ### portfolio_core
 
-**File**: `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/agent.ex`
+**File**: `../portfolio_core/lib/portfolio_core/ports/agent.ex`
 
 Defines the `PortfolioCore.Ports.Agent` behaviour with:
 - `run/2` - Execute agent task
@@ -104,7 +104,7 @@ Defines the `PortfolioCore.Ports.Agent` behaviour with:
 
 ### portfolio_manager
 
-**File**: `/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/agent.ex`
+**File**: `../portfolio_manager/lib/portfolio_manager/agent.ex`
 
 Implements a **tool-using agent** for code analysis:
 - Session-based conversation management
@@ -113,7 +113,7 @@ Implements a **tool-using agent** for code analysis:
 - JSON parsing for tool calls and final answers
 - Memory tracking across iterations
 
-**File**: `/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/agent/session.ex`
+**File**: `../portfolio_manager/lib/portfolio_manager/agent/session.ex`
 
 Session management with:
 - Message history with timestamps
@@ -122,7 +122,7 @@ Session management with:
 - LLM message formatting
 - Token estimation
 
-**File**: `/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/agent/tool.ex`
+**File**: `../portfolio_manager/lib/portfolio_manager/agent/tool.ex`
 
 Tool framework with:
 - Tool behaviour definition
@@ -132,37 +132,37 @@ Tool framework with:
 
 ### portfolio_index RAG Strategies
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/hybrid.ex`
+**File**: `../portfolio_index/lib/portfolio_index/rag/strategies/hybrid.ex`
 - Combines vector and keyword search
 - Reciprocal Rank Fusion (RRF) for result merging
 - No query preprocessing
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/graph_rag.ex`
+**File**: `../portfolio_index/lib/portfolio_index/rag/strategies/graph_rag.ex`
 - Entity extraction from queries
 - Graph traversal for related entities
 - Local/Global/Hybrid search modes
 - Community-based search
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex`
+**File**: `../portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex`
 - Tool-based iterative retrieval
 - Tools: semantic_search, keyword_search, get_context
 - Agent loop with max iterations
 - Basic tool call parsing
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/self_rag.ex`
+**File**: `../portfolio_index/lib/portfolio_index/rag/strategies/self_rag.ex`
 - Retrieval need assessment
 - Self-critique with Relevance/Support/Completeness scores
 - Answer refinement based on critique
 
 ### portfolio_index Reranker Adapters
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex`
+**File**: `../portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex`
 - LLM-based document reranking
 - Scores 1-10, normalizes to 0-1
 - Custom prompt templates
 - Fallback to passthrough on failure
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/reranker/passthrough.ex`
+**File**: `../portfolio_index/lib/portfolio_index/adapters/reranker/passthrough.ex`
 - No-op reranker for testing
 
 ---

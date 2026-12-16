@@ -1,36 +1,36 @@
 # Prompt 4: Evaluation System Implementation
 
 ## Target Repositories
-- **portfolio_core**: `/home/home/p/g/n/portfolio_core`
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
-- **portfolio_manager**: `/home/home/p/g/n/portfolio_manager`
+- **portfolio_core**: `../portfolio_core`
+- **portfolio_index**: `../portfolio_index`
+- **portfolio_manager**: `../portfolio_manager`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation/test_case.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation/generator.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation/metrics.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation/answer_metrics.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation/run.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.eval.generate.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.eval.run.ex
+../portfolio_index/arcana/lib/arcana/evaluation.ex
+../portfolio_index/arcana/lib/arcana/evaluation/test_case.ex
+../portfolio_index/arcana/lib/arcana/evaluation/generator.ex
+../portfolio_index/arcana/lib/arcana/evaluation/metrics.ex
+../portfolio_index/arcana/lib/arcana/evaluation/answer_metrics.ex
+../portfolio_index/arcana/lib/arcana/evaluation/run.ex
+../portfolio_index/arcana/lib/mix/tasks/arcana.eval.generate.ex
+../portfolio_index/arcana/lib/mix/tasks/arcana.eval.run.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/evaluation.ex
-/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/evaluation.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex
+../portfolio_core/lib/portfolio_core/ports/evaluation.ex
+../portfolio_manager/lib/portfolio_manager/evaluation.ex
+../portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/04_evaluation_system.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/04_evaluation_system.md
 ```
 
 ---
@@ -39,7 +39,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: Retrieval Metrics Port (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/retrieval_metrics.ex`:
+Create `../portfolio_core/lib/portfolio_core/ports/retrieval_metrics.ex`:
 
 ```elixir
 defmodule PortfolioCore.Ports.RetrievalMetrics do
@@ -81,13 +81,13 @@ defmodule PortfolioCore.Ports.RetrievalMetrics do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/ports/retrieval_metrics_test.exs`
+**Test file**: `../portfolio_core/test/ports/retrieval_metrics_test.exs`
 
 ---
 
 ### Task 2: Retrieval Metrics Adapter (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/retrieval_metrics/standard.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/retrieval_metrics/standard.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.RetrievalMetrics.Standard do
@@ -124,13 +124,13 @@ defmodule PortfolioIndex.Adapters.RetrievalMetrics.Standard do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/retrieval_metrics/standard_test.exs`
+**Test file**: `../portfolio_index/test/adapters/retrieval_metrics/standard_test.exs`
 
 ---
 
 ### Task 3: Test Case Schema (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/test_case.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/test_case.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.TestCase do
@@ -180,13 +180,13 @@ defmodule PortfolioIndex.Schemas.TestCase do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/test_case_test.exs`
+**Test file**: `../portfolio_index/test/schemas/test_case_test.exs`
 
 ---
 
 ### Task 4: Evaluation Run Schema (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/evaluation_run.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/evaluation_run.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.EvaluationRun do
@@ -241,13 +241,13 @@ defmodule PortfolioIndex.Schemas.EvaluationRun do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/evaluation_run_test.exs`
+**Test file**: `../portfolio_index/test/schemas/evaluation_run_test.exs`
 
 ---
 
 ### Task 5: Test Case Generator (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/evaluation/generator.ex`:
+Create `../portfolio_index/lib/portfolio_index/evaluation/generator.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Evaluation.Generator do
@@ -292,13 +292,13 @@ defmodule PortfolioIndex.Evaluation.Generator do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/evaluation/generator_test.exs`
+**Test file**: `../portfolio_index/test/evaluation/generator_test.exs`
 
 ---
 
 ### Task 6: Evaluation Orchestrator (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/evaluation.ex`:
+Create `../portfolio_index/lib/portfolio_index/evaluation.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Evaluation do
@@ -353,13 +353,13 @@ defmodule PortfolioIndex.Evaluation do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/evaluation_test.exs`
+**Test file**: `../portfolio_index/test/evaluation_test.exs`
 
 ---
 
 ### Task 7: Evaluation Migration (portfolio_index)
 
-Create migration `/home/home/p/g/n/portfolio_index/priv/repo/migrations/YYYYMMDDHHMMSS_create_portfolio_evaluation_tables.exs`:
+Create migration `../portfolio_index/priv/repo/migrations/YYYYMMDDHHMMSS_create_portfolio_evaluation_tables.exs`:
 
 ```elixir
 defmodule PortfolioIndex.Repo.Migrations.CreatePortfolioEvaluationTables do
@@ -411,7 +411,7 @@ end
 
 ### Task 8: Eval Generate Mix Task (portfolio_manager)
 
-Create `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.eval.generate.ex`:
+Create `../portfolio_manager/lib/mix/tasks/portfolio.eval.generate.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Eval.Generate do
@@ -438,13 +438,13 @@ defmodule Mix.Tasks.Portfolio.Eval.Generate do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_manager/test/mix/tasks/portfolio.eval.generate_test.exs`
+**Test file**: `../portfolio_manager/test/mix/tasks/portfolio.eval.generate_test.exs`
 
 ---
 
 ### Task 9: Eval Run Mix Task (portfolio_manager)
 
-Create `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.eval.run.ex`:
+Create `../portfolio_manager/lib/mix/tasks/portfolio.eval.run.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Eval.Run do
@@ -473,7 +473,7 @@ defmodule Mix.Tasks.Portfolio.Eval.Run do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_manager/test/mix/tasks/portfolio.eval.run_test.exs`
+**Test file**: `../portfolio_manager/test/mix/tasks/portfolio.eval.run_test.exs`
 
 ---
 
@@ -497,19 +497,19 @@ Before considering this prompt complete:
 
 ```bash
 # In portfolio_core
-cd /home/home/p/g/n/portfolio_core
+cd ../portfolio_core
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_index
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_manager
-cd /home/home/p/g/n/portfolio_manager
+cd ../portfolio_manager
 mix test
 mix credo --strict
 mix dialyzer
@@ -520,14 +520,14 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_core
-Update `/home/home/p/g/n/portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioCore.Ports.RetrievalMetrics` behaviour for IR quality metrics
 ```
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Adapters.RetrievalMetrics.Standard` - Recall@K, Precision@K, MRR, Hit Rate
@@ -539,7 +539,7 @@ Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.
 ```
 
 ### portfolio_manager
-Update `/home/home/p/g/n/portfolio_manager/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_manager/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `mix portfolio.eval.generate` - Generate synthetic evaluation test cases

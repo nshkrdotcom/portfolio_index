@@ -41,7 +41,7 @@ This document provides a comprehensive function-by-function comparison of portfo
 
 ### 1.1 Current State: portfolio_index
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/chunker/recursive.ex`
+**File**: `../portfolio_index/lib/portfolio_index/adapters/chunker/recursive.ex`
 
 | Function | Status | Notes |
 |----------|--------|-------|
@@ -191,8 +191,8 @@ end
 ### 2.1 Current State: portfolio_index
 
 **Files**:
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/hybrid.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/graph_rag.ex`
+- `../portfolio_index/lib/portfolio_index/rag/strategies/hybrid.ex`
+- `../portfolio_index/lib/portfolio_index/rag/strategies/graph_rag.ex`
 
 | Retriever | Status | Notes |
 |-----------|--------|-------|
@@ -394,7 +394,7 @@ end
 
 ### 4.1 Current State: portfolio_index
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex`
+**File**: `../portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex`
 
 | Function | Status | Notes |
 |----------|--------|-------|
@@ -480,7 +480,7 @@ end
 
 ### 5.1 Current State: portfolio_index
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/graph_store/neo4j.ex`
+**File**: `../portfolio_index/lib/portfolio_index/adapters/graph_store/neo4j.ex`
 
 | Function | Status | Notes |
 |----------|--------|-------|
@@ -580,7 +580,7 @@ end
 
 ### 6.1 Current State: portfolio_index
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/graph_rag.ex`
+**File**: `../portfolio_index/lib/portfolio_index/rag/strategies/graph_rag.ex`
 
 | Component | Status | Notes |
 |-----------|--------|-------|
@@ -731,8 +731,8 @@ end
 ### 7.1 Current State: portfolio_index
 
 **Files**:
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/gemini.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/open_ai.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/embedder/gemini.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/embedder/open_ai.ex`
 
 | Feature | Status | Notes |
 |---------|--------|-------|
@@ -797,8 +797,8 @@ end
 ### 8.1 Current State: portfolio_index
 
 **Files**:
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/pipelines/ingestion.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/pipelines/embedding.ex`
+- `../portfolio_index/lib/portfolio_index/pipelines/ingestion.ex`
+- `../portfolio_index/lib/portfolio_index/pipelines/embedding.ex`
 
 | Feature | Status | Notes |
 |---------|--------|-------|

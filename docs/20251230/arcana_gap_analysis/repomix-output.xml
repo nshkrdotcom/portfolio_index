@@ -70,41 +70,41 @@ This section contains the contents of the repository's files.
 # Prompt 1: Query Processing Pipeline Implementation
 
 ## Target Repositories
-- **portfolio_core**: `/home/home/p/g/n/portfolio_core`
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_core**: `../portfolio_core`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/context.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/rewriter.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/rewriter/llm.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/expander.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/expander/llm.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/decomposer.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/decomposer/llm.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/rewriters.ex
+../portfolio_index/arcana/lib/arcana/agent.ex
+../portfolio_index/arcana/lib/arcana/agent/context.ex
+../portfolio_index/arcana/lib/arcana/agent/rewriter.ex
+../portfolio_index/arcana/lib/arcana/agent/rewriter/llm.ex
+../portfolio_index/arcana/lib/arcana/agent/expander.ex
+../portfolio_index/arcana/lib/arcana/agent/expander/llm.ex
+../portfolio_index/arcana/lib/arcana/agent/decomposer.ex
+../portfolio_index/arcana/lib/arcana/agent/decomposer/llm.ex
+../portfolio_index/arcana/lib/arcana/rewriters.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/llm.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/reranker.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategy.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex
-/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/generation.ex
+../portfolio_core/lib/portfolio_core/ports/llm.ex
+../portfolio_core/lib/portfolio_core/ports/reranker.ex
+../portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex
+../portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex
+../portfolio_index/lib/portfolio_index/rag/strategy.ex
+../portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex
+../portfolio_manager/lib/portfolio_manager/generation.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/01_agent_system.md
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/05_llm_integration.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/01_agent_system.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/05_llm_integration.md
 ```
 
 ---
@@ -113,7 +113,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: Pipeline Context Struct (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/pipeline/context.ex`:
+Create `../portfolio_index/lib/portfolio_index/rag/pipeline/context.ex`:
 
 ```elixir
 defmodule PortfolioIndex.RAG.Pipeline.Context do
@@ -185,13 +185,13 @@ defmodule PortfolioIndex.RAG.Pipeline.Context do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/rag/pipeline/context_test.exs`
+**Test file**: `../portfolio_index/test/rag/pipeline/context_test.exs`
 
 ---
 
 ### Task 2: Query Rewriter Port (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/query_rewriter.ex`:
+Create `../portfolio_core/lib/portfolio_core/ports/query_rewriter.ex`:
 
 ```elixir
 defmodule PortfolioCore.Ports.QueryRewriter do
@@ -212,13 +212,13 @@ defmodule PortfolioCore.Ports.QueryRewriter do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/ports/query_rewriter_test.exs`
+**Test file**: `../portfolio_core/test/ports/query_rewriter_test.exs`
 
 ---
 
 ### Task 3: Query Rewriter LLM Adapter (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/query_rewriter/llm.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/query_rewriter/llm.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.QueryRewriter.LLM do
@@ -243,13 +243,13 @@ defmodule PortfolioIndex.Adapters.QueryRewriter.LLM do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/query_rewriter/llm_test.exs`
+**Test file**: `../portfolio_index/test/adapters/query_rewriter/llm_test.exs`
 
 ---
 
 ### Task 4: Query Expander Port (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/query_expander.ex`:
+Create `../portfolio_core/lib/portfolio_core/ports/query_expander.ex`:
 
 ```elixir
 defmodule PortfolioCore.Ports.QueryExpander do
@@ -268,13 +268,13 @@ defmodule PortfolioCore.Ports.QueryExpander do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/ports/query_expander_test.exs`
+**Test file**: `../portfolio_core/test/ports/query_expander_test.exs`
 
 ---
 
 ### Task 5: Query Expander LLM Adapter (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/query_expander/llm.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/query_expander/llm.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.QueryExpander.LLM do
@@ -298,13 +298,13 @@ defmodule PortfolioIndex.Adapters.QueryExpander.LLM do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/query_expander/llm_test.exs`
+**Test file**: `../portfolio_index/test/adapters/query_expander/llm_test.exs`
 
 ---
 
 ### Task 6: Query Decomposer Port (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/query_decomposer.ex`:
+Create `../portfolio_core/lib/portfolio_core/ports/query_decomposer.ex`:
 
 ```elixir
 defmodule PortfolioCore.Ports.QueryDecomposer do
@@ -323,13 +323,13 @@ defmodule PortfolioCore.Ports.QueryDecomposer do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/ports/query_decomposer_test.exs`
+**Test file**: `../portfolio_core/test/ports/query_decomposer_test.exs`
 
 ---
 
 ### Task 7: Query Decomposer LLM Adapter (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/query_decomposer/llm.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/query_decomposer/llm.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.QueryDecomposer.LLM do
@@ -355,13 +355,13 @@ defmodule PortfolioIndex.Adapters.QueryDecomposer.LLM do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/query_decomposer/llm_test.exs`
+**Test file**: `../portfolio_index/test/adapters/query_decomposer/llm_test.exs`
 
 ---
 
 ### Task 8: Query Processor Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/query_processor.ex`:
+Create `../portfolio_index/lib/portfolio_index/rag/query_processor.ex`:
 
 ```elixir
 defmodule PortfolioIndex.RAG.QueryProcessor do
@@ -389,7 +389,7 @@ defmodule PortfolioIndex.RAG.QueryProcessor do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/rag/query_processor_test.exs`
+**Test file**: `../portfolio_index/test/rag/query_processor_test.exs`
 
 ---
 
@@ -411,13 +411,13 @@ Before considering this prompt complete:
 
 ```bash
 # In portfolio_core
-cd /home/home/p/g/n/portfolio_core
+cd ../portfolio_core
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_index
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -428,7 +428,7 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_core
-Update `/home/home/p/g/n/portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioCore.Ports.QueryRewriter` behaviour for query cleaning
@@ -437,7 +437,7 @@ Update `/home/home/p/g/n/portfolio_core/CHANGELOG.md` - add entry to version 0.3
 ```
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.RAG.Pipeline.Context` struct for pipeline state tracking
@@ -462,33 +462,33 @@ Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.
 # Prompt 2: Document Management Schemas Implementation
 
 ## Target Repository
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/document.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/chunk.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/collection.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/schemas/document.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/schemas/chunk.ex
-/home/home/p/g/n/portfolio_index/arcana/priv/repo/migrations/*_create_arcana_*.exs
+../portfolio_index/arcana/lib/arcana/document.ex
+../portfolio_index/arcana/lib/arcana/chunk.ex
+../portfolio_index/arcana/lib/arcana/collection.ex
+../portfolio_index/arcana/lib/arcana/schemas/document.ex
+../portfolio_index/arcana/lib/arcana/schemas/chunk.ex
+../portfolio_index/arcana/priv/repo/migrations/*_create_arcana_*.exs
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/vector_store.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/embedder.ex
+../portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex
+../portfolio_core/lib/portfolio_core/ports/vector_store.ex
+../portfolio_core/lib/portfolio_core/ports/embedder.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/08_maintenance_and_documents.md
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/03_vector_store.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/08_maintenance_and_documents.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/03_vector_store.md
 ```
 
 ---
@@ -497,7 +497,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: Collection Ecto Schema
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/collection.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/collection.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.Collection do
@@ -543,13 +543,13 @@ defmodule PortfolioIndex.Schemas.Collection do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/collection_test.exs`
+**Test file**: `../portfolio_index/test/schemas/collection_test.exs`
 
 ---
 
 ### Task 2: Document Ecto Schema
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/document.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/document.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.Document do
@@ -611,13 +611,13 @@ defmodule PortfolioIndex.Schemas.Document do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/document_test.exs`
+**Test file**: `../portfolio_index/test/schemas/document_test.exs`
 
 ---
 
 ### Task 3: Chunk Ecto Schema with pgvector
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/chunk.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/chunk.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.Chunk do
@@ -670,13 +670,13 @@ defmodule PortfolioIndex.Schemas.Chunk do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/chunk_test.exs`
+**Test file**: `../portfolio_index/test/schemas/chunk_test.exs`
 
 ---
 
 ### Task 4: Database Migrations
 
-Create migration file `/home/home/p/g/n/portfolio_index/priv/repo/migrations/YYYYMMDDHHMMSS_create_portfolio_document_schemas.exs`:
+Create migration file `../portfolio_index/priv/repo/migrations/YYYYMMDDHHMMSS_create_portfolio_document_schemas.exs`:
 
 ```elixir
 defmodule PortfolioIndex.Repo.Migrations.CreatePortfolioDocumentSchemas do
@@ -755,7 +755,7 @@ end
 
 ### Task 5: Schema Query Helpers
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/queries.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/queries.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.Queries do
@@ -801,7 +801,7 @@ defmodule PortfolioIndex.Schemas.Queries do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/queries_test.exs`
+**Test file**: `../portfolio_index/test/schemas/queries_test.exs`
 
 ---
 
@@ -822,7 +822,7 @@ For each task:
 Before considering this prompt complete:
 
 ```bash
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -833,7 +833,7 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Schemas.Collection` - Ecto schema for document collections
@@ -859,33 +859,33 @@ Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.
 # Prompt 3: Production Maintenance Implementation
 
 ## Target Repositories
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
-- **portfolio_manager**: `/home/home/p/g/n/portfolio_manager`
+- **portfolio_index**: `../portfolio_index`
+- **portfolio_manager**: `../portfolio_manager`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/maintenance.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.install.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.gen.embedding_migration.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/reembedder.ex
+../portfolio_index/arcana/lib/arcana/maintenance.ex
+../portfolio_index/arcana/lib/mix/tasks/arcana.install.ex
+../portfolio_index/arcana/lib/mix/tasks/arcana.gen.embedding_migration.ex
+../portfolio_index/arcana/lib/arcana/reembedder.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/instructor.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/embedder.ex
-/home/home/p/g/n/portfolio_index/mix.exs
+../portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex
+../portfolio_index/lib/portfolio_index/adapters/embedder/instructor.ex
+../portfolio_core/lib/portfolio_core/ports/embedder.ex
+../portfolio_index/mix.exs
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/07_mix_tasks.md
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/08_maintenance_and_documents.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/07_mix_tasks.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/08_maintenance_and_documents.md
 ```
 
 ---
@@ -894,7 +894,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: Maintenance Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/maintenance.ex`:
+Create `../portfolio_index/lib/portfolio_index/maintenance.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Maintenance do
@@ -964,13 +964,13 @@ defmodule PortfolioIndex.Maintenance do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/maintenance_test.exs`
+**Test file**: `../portfolio_index/test/maintenance_test.exs`
 
 ---
 
 ### Task 2: Install Mix Task (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/mix/tasks/portfolio.install.ex`:
+Create `../portfolio_index/lib/mix/tasks/portfolio.install.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Install do
@@ -1003,13 +1003,13 @@ defmodule Mix.Tasks.Portfolio.Install do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/mix/tasks/portfolio.install_test.exs`
+**Test file**: `../portfolio_index/test/mix/tasks/portfolio.install_test.exs`
 
 ---
 
 ### Task 3: Embedding Migration Generator (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/mix/tasks/portfolio.gen.embedding_migration.ex`:
+Create `../portfolio_index/lib/mix/tasks/portfolio.gen.embedding_migration.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Gen.EmbeddingMigration do
@@ -1038,13 +1038,13 @@ defmodule Mix.Tasks.Portfolio.Gen.EmbeddingMigration do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/mix/tasks/portfolio.gen.embedding_migration_test.exs`
+**Test file**: `../portfolio_index/test/mix/tasks/portfolio.gen.embedding_migration_test.exs`
 
 ---
 
 ### Task 4: Re-embed Mix Task (portfolio_manager)
 
-Create `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.reembed.ex`:
+Create `../portfolio_manager/lib/mix/tasks/portfolio.reembed.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Reembed do
@@ -1079,13 +1079,13 @@ defmodule Mix.Tasks.Portfolio.Reembed do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_manager/test/mix/tasks/portfolio.reembed_test.exs`
+**Test file**: `../portfolio_manager/test/mix/tasks/portfolio.reembed_test.exs`
 
 ---
 
 ### Task 5: Diagnostics Mix Task (portfolio_manager)
 
-Create `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.diagnostics.ex`:
+Create `../portfolio_manager/lib/mix/tasks/portfolio.diagnostics.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Diagnostics do
@@ -1115,13 +1115,13 @@ defmodule Mix.Tasks.Portfolio.Diagnostics do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_manager/test/mix/tasks/portfolio.diagnostics_test.exs`
+**Test file**: `../portfolio_manager/test/mix/tasks/portfolio.diagnostics_test.exs`
 
 ---
 
 ### Task 6: Progress Reporter Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/maintenance/progress.ex`:
+Create `../portfolio_index/lib/portfolio_index/maintenance/progress.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Maintenance.Progress do
@@ -1158,7 +1158,7 @@ defmodule PortfolioIndex.Maintenance.Progress do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/maintenance/progress_test.exs`
+**Test file**: `../portfolio_index/test/maintenance/progress_test.exs`
 
 ---
 
@@ -1181,13 +1181,13 @@ Before considering this prompt complete:
 
 ```bash
 # In portfolio_index
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_manager
-cd /home/home/p/g/n/portfolio_manager
+cd ../portfolio_manager
 mix test
 mix credo --strict
 mix dialyzer
@@ -1198,7 +1198,7 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Maintenance` - Production maintenance utilities (reembed, diagnostics, retry)
@@ -1208,7 +1208,7 @@ Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.
 ```
 
 ### portfolio_manager
-Update `/home/home/p/g/n/portfolio_manager/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_manager/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `mix portfolio.reembed` - Re-embed documents with current embedding model
@@ -1231,36 +1231,36 @@ Update `/home/home/p/g/n/portfolio_manager/CHANGELOG.md` - add entry to version 
 # Prompt 4: Evaluation System Implementation
 
 ## Target Repositories
-- **portfolio_core**: `/home/home/p/g/n/portfolio_core`
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
-- **portfolio_manager**: `/home/home/p/g/n/portfolio_manager`
+- **portfolio_core**: `../portfolio_core`
+- **portfolio_index**: `../portfolio_index`
+- **portfolio_manager**: `../portfolio_manager`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation/test_case.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation/generator.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation/metrics.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation/answer_metrics.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/evaluation/run.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.eval.generate.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.eval.run.ex
+../portfolio_index/arcana/lib/arcana/evaluation.ex
+../portfolio_index/arcana/lib/arcana/evaluation/test_case.ex
+../portfolio_index/arcana/lib/arcana/evaluation/generator.ex
+../portfolio_index/arcana/lib/arcana/evaluation/metrics.ex
+../portfolio_index/arcana/lib/arcana/evaluation/answer_metrics.ex
+../portfolio_index/arcana/lib/arcana/evaluation/run.ex
+../portfolio_index/arcana/lib/mix/tasks/arcana.eval.generate.ex
+../portfolio_index/arcana/lib/mix/tasks/arcana.eval.run.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/evaluation.ex
-/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/evaluation.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex
+../portfolio_core/lib/portfolio_core/ports/evaluation.ex
+../portfolio_manager/lib/portfolio_manager/evaluation.ex
+../portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/04_evaluation_system.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/04_evaluation_system.md
 ```
 
 ---
@@ -1269,7 +1269,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: Retrieval Metrics Port (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/retrieval_metrics.ex`:
+Create `../portfolio_core/lib/portfolio_core/ports/retrieval_metrics.ex`:
 
 ```elixir
 defmodule PortfolioCore.Ports.RetrievalMetrics do
@@ -1311,13 +1311,13 @@ defmodule PortfolioCore.Ports.RetrievalMetrics do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/ports/retrieval_metrics_test.exs`
+**Test file**: `../portfolio_core/test/ports/retrieval_metrics_test.exs`
 
 ---
 
 ### Task 2: Retrieval Metrics Adapter (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/retrieval_metrics/standard.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/retrieval_metrics/standard.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.RetrievalMetrics.Standard do
@@ -1354,13 +1354,13 @@ defmodule PortfolioIndex.Adapters.RetrievalMetrics.Standard do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/retrieval_metrics/standard_test.exs`
+**Test file**: `../portfolio_index/test/adapters/retrieval_metrics/standard_test.exs`
 
 ---
 
 ### Task 3: Test Case Schema (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/test_case.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/test_case.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.TestCase do
@@ -1410,13 +1410,13 @@ defmodule PortfolioIndex.Schemas.TestCase do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/test_case_test.exs`
+**Test file**: `../portfolio_index/test/schemas/test_case_test.exs`
 
 ---
 
 ### Task 4: Evaluation Run Schema (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/schemas/evaluation_run.ex`:
+Create `../portfolio_index/lib/portfolio_index/schemas/evaluation_run.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Schemas.EvaluationRun do
@@ -1471,13 +1471,13 @@ defmodule PortfolioIndex.Schemas.EvaluationRun do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/schemas/evaluation_run_test.exs`
+**Test file**: `../portfolio_index/test/schemas/evaluation_run_test.exs`
 
 ---
 
 ### Task 5: Test Case Generator (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/evaluation/generator.ex`:
+Create `../portfolio_index/lib/portfolio_index/evaluation/generator.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Evaluation.Generator do
@@ -1522,13 +1522,13 @@ defmodule PortfolioIndex.Evaluation.Generator do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/evaluation/generator_test.exs`
+**Test file**: `../portfolio_index/test/evaluation/generator_test.exs`
 
 ---
 
 ### Task 6: Evaluation Orchestrator (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/evaluation.ex`:
+Create `../portfolio_index/lib/portfolio_index/evaluation.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Evaluation do
@@ -1583,13 +1583,13 @@ defmodule PortfolioIndex.Evaluation do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/evaluation_test.exs`
+**Test file**: `../portfolio_index/test/evaluation_test.exs`
 
 ---
 
 ### Task 7: Evaluation Migration (portfolio_index)
 
-Create migration `/home/home/p/g/n/portfolio_index/priv/repo/migrations/YYYYMMDDHHMMSS_create_portfolio_evaluation_tables.exs`:
+Create migration `../portfolio_index/priv/repo/migrations/YYYYMMDDHHMMSS_create_portfolio_evaluation_tables.exs`:
 
 ```elixir
 defmodule PortfolioIndex.Repo.Migrations.CreatePortfolioEvaluationTables do
@@ -1641,7 +1641,7 @@ end
 
 ### Task 8: Eval Generate Mix Task (portfolio_manager)
 
-Create `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.eval.generate.ex`:
+Create `../portfolio_manager/lib/mix/tasks/portfolio.eval.generate.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Eval.Generate do
@@ -1668,13 +1668,13 @@ defmodule Mix.Tasks.Portfolio.Eval.Generate do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_manager/test/mix/tasks/portfolio.eval.generate_test.exs`
+**Test file**: `../portfolio_manager/test/mix/tasks/portfolio.eval.generate_test.exs`
 
 ---
 
 ### Task 9: Eval Run Mix Task (portfolio_manager)
 
-Create `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.eval.run.ex`:
+Create `../portfolio_manager/lib/mix/tasks/portfolio.eval.run.ex`:
 
 ```elixir
 defmodule Mix.Tasks.Portfolio.Eval.Run do
@@ -1703,7 +1703,7 @@ defmodule Mix.Tasks.Portfolio.Eval.Run do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_manager/test/mix/tasks/portfolio.eval.run_test.exs`
+**Test file**: `../portfolio_manager/test/mix/tasks/portfolio.eval.run_test.exs`
 
 ---
 
@@ -1727,19 +1727,19 @@ Before considering this prompt complete:
 
 ```bash
 # In portfolio_core
-cd /home/home/p/g/n/portfolio_core
+cd ../portfolio_core
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_index
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_manager
-cd /home/home/p/g/n/portfolio_manager
+cd ../portfolio_manager
 mix test
 mix credo --strict
 mix dialyzer
@@ -1750,14 +1750,14 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_core
-Update `/home/home/p/g/n/portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioCore.Ports.RetrievalMetrics` behaviour for IR quality metrics
 ```
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Adapters.RetrievalMetrics.Standard` - Recall@K, Precision@K, MRR, Hit Rate
@@ -1769,7 +1769,7 @@ Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.
 ```
 
 ### portfolio_manager
-Update `/home/home/p/g/n/portfolio_manager/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_manager/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `mix portfolio.eval.generate` - Generate synthetic evaluation test cases
@@ -1791,31 +1791,31 @@ Update `/home/home/p/g/n/portfolio_manager/CHANGELOG.md` - add entry to version 
 # Prompt 5: Embedder Enhancements Implementation
 
 ## Target Repository
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/embedder.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/embedder/local.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/embedder/openai.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/config.ex
+../portfolio_index/arcana/lib/arcana/embedder.ex
+../portfolio_index/arcana/lib/arcana/embedder/local.ex
+../portfolio_index/arcana/lib/arcana/embedder/openai.ex
+../portfolio_index/arcana/lib/arcana/config.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/embedder.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/instructor.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/ollama.ex
+../portfolio_core/lib/portfolio_core/ports/embedder.ex
+../portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex
+../portfolio_index/lib/portfolio_index/adapters/embedder/instructor.ex
+../portfolio_index/lib/portfolio_index/adapters/embedder/ollama.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/02_embedder_system.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/02_embedder_system.md
 ```
 
 ---
@@ -1824,7 +1824,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: OpenAI Embedder Adapter
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/openai.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/embedder/openai.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.Embedder.OpenAI do
@@ -1877,13 +1877,13 @@ defmodule PortfolioIndex.Adapters.Embedder.OpenAI do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/embedder/openai_test.exs`
+**Test file**: `../portfolio_index/test/adapters/embedder/openai_test.exs`
 
 ---
 
 ### Task 2: Local Bumblebee Embedder Adapter
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/bumblebee.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/embedder/bumblebee.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.Embedder.Bumblebee do
@@ -1951,13 +1951,13 @@ defmodule PortfolioIndex.Adapters.Embedder.Bumblebee do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/embedder/bumblebee_test.exs`
+**Test file**: `../portfolio_index/test/adapters/embedder/bumblebee_test.exs`
 
 ---
 
 ### Task 3: Custom Function Embedder
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/function.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/embedder/function.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.Embedder.Function do
@@ -2005,13 +2005,13 @@ defmodule PortfolioIndex.Adapters.Embedder.Function do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/embedder/function_test.exs`
+**Test file**: `../portfolio_index/test/adapters/embedder/function_test.exs`
 
 ---
 
 ### Task 4: Model Dimension Registry
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/embedder/registry.ex`:
+Create `../portfolio_index/lib/portfolio_index/embedder/registry.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Embedder.Registry do
@@ -2068,13 +2068,13 @@ defmodule PortfolioIndex.Embedder.Registry do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/embedder/registry_test.exs`
+**Test file**: `../portfolio_index/test/embedder/registry_test.exs`
 
 ---
 
 ### Task 5: Unified Embedder Configuration
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/embedder/config.ex`:
+Create `../portfolio_index/lib/portfolio_index/embedder/config.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Embedder.Config do
@@ -2131,7 +2131,7 @@ defmodule PortfolioIndex.Embedder.Config do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/embedder/config_test.exs`
+**Test file**: `../portfolio_index/test/embedder/config_test.exs`
 
 ---
 
@@ -2139,7 +2139,7 @@ end
 
 Update the existing embedder adapters to support dimension auto-detection:
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/embedder/dimension_detector.ex`:
+Create `../portfolio_index/lib/portfolio_index/embedder/dimension_detector.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Embedder.DimensionDetector do
@@ -2175,7 +2175,7 @@ defmodule PortfolioIndex.Embedder.DimensionDetector do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/embedder/dimension_detector_test.exs`
+**Test file**: `../portfolio_index/test/embedder/dimension_detector_test.exs`
 
 ---
 
@@ -2198,7 +2198,7 @@ For each task:
 Before considering this prompt complete:
 
 ```bash
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -2209,7 +2209,7 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Adapters.Embedder.OpenAI` - OpenAI text-embedding API adapter
@@ -2236,30 +2236,30 @@ Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.
 # Prompt 6: Vector Store Enhancements Implementation
 
 ## Target Repository
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/vector_store.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/vector_store/pgvector.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/vector_store/hnswlib.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/search.ex
+../portfolio_index/arcana/lib/arcana/vector_store.ex
+../portfolio_index/arcana/lib/arcana/vector_store/pgvector.ex
+../portfolio_index/arcana/lib/arcana/vector_store/hnswlib.ex
+../portfolio_index/arcana/lib/arcana/search.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/vector_store.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/qdrant.ex
+../portfolio_core/lib/portfolio_core/ports/vector_store.ex
+../portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex
+../portfolio_index/lib/portfolio_index/adapters/vector_store/qdrant.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/03_vector_store.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/03_vector_store.md
 ```
 
 ---
@@ -2268,7 +2268,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: In-Memory HNSWLib Adapter
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/memory.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/vector_store/memory.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.VectorStore.Memory do
@@ -2348,13 +2348,13 @@ defmodule PortfolioIndex.Adapters.VectorStore.Memory do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/vector_store/memory_test.exs`
+**Test file**: `../portfolio_index/test/adapters/vector_store/memory_test.exs`
 
 ---
 
 ### Task 2: Backend Override Pattern
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/vector_store/backend.ex`:
+Create `../portfolio_index/lib/portfolio_index/vector_store/backend.ex`:
 
 ```elixir
 defmodule PortfolioIndex.VectorStore.Backend do
@@ -2414,13 +2414,13 @@ defmodule PortfolioIndex.VectorStore.Backend do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/vector_store/backend_test.exs`
+**Test file**: `../portfolio_index/test/vector_store/backend_test.exs`
 
 ---
 
 ### Task 3: Auto Index Creation
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/vector_store/index_manager.ex`:
+Create `../portfolio_index/lib/portfolio_index/vector_store/index_manager.ex`:
 
 ```elixir
 defmodule PortfolioIndex.VectorStore.IndexManager do
@@ -2465,13 +2465,13 @@ defmodule PortfolioIndex.VectorStore.IndexManager do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/vector_store/index_manager_test.exs`
+**Test file**: `../portfolio_index/test/vector_store/index_manager_test.exs`
 
 ---
 
 ### Task 4: Collection Organization
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/vector_store/collections.ex`:
+Create `../portfolio_index/lib/portfolio_index/vector_store/collections.ex`:
 
 ```elixir
 defmodule PortfolioIndex.VectorStore.Collections do
@@ -2518,7 +2518,7 @@ defmodule PortfolioIndex.VectorStore.Collections do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/vector_store/collections_test.exs`
+**Test file**: `../portfolio_index/test/vector_store/collections_test.exs`
 
 ---
 
@@ -2526,7 +2526,7 @@ end
 
 Update the pgvector adapter to support soft deletion:
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/vector_store/soft_delete.ex`:
+Create `../portfolio_index/lib/portfolio_index/vector_store/soft_delete.ex`:
 
 ```elixir
 defmodule PortfolioIndex.VectorStore.SoftDelete do
@@ -2567,13 +2567,13 @@ defmodule PortfolioIndex.VectorStore.SoftDelete do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/vector_store/soft_delete_test.exs`
+**Test file**: `../portfolio_index/test/vector_store/soft_delete_test.exs`
 
 ---
 
 ### Task 6: Enhanced Search Options
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/vector_store/search.ex`:
+Create `../portfolio_index/lib/portfolio_index/vector_store/search.ex`:
 
 ```elixir
 defmodule PortfolioIndex.VectorStore.Search do
@@ -2624,7 +2624,7 @@ defmodule PortfolioIndex.VectorStore.Search do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/vector_store/search_test.exs`
+**Test file**: `../portfolio_index/test/vector_store/search_test.exs`
 
 ---
 
@@ -2647,7 +2647,7 @@ For each task:
 Before considering this prompt complete:
 
 ```bash
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -2658,7 +2658,7 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Adapters.VectorStore.Memory` - In-memory HNSWLib vector store
@@ -2685,29 +2685,29 @@ Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.
 # Prompt 7: Telemetry Standardization Implementation
 
 ## Target Repositories
-- **portfolio_core**: `/home/home/p/g/n/portfolio_core`
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_core**: `../portfolio_core`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry/logger.ex
+../portfolio_index/arcana/lib/arcana/telemetry.ex
+../portfolio_index/arcana/lib/arcana/telemetry/logger.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex (search for :telemetry)
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex (search for :telemetry)
-/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/evaluation.ex (search for :telemetry)
+../portfolio_index/lib/portfolio_index/adapters/embedder/voyage.ex (search for :telemetry)
+../portfolio_index/lib/portfolio_index/adapters/vector_store/pgvector.ex (search for :telemetry)
+../portfolio_manager/lib/portfolio_manager/evaluation.ex (search for :telemetry)
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/06_telemetry.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/06_telemetry.md
 ```
 
 ---
@@ -2716,7 +2716,7 @@ Read these files to understand existing patterns:
 
 ### Task 1: Telemetry Event Definitions (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/telemetry.ex`:
+Create `../portfolio_core/lib/portfolio_core/telemetry.ex`:
 
 ```elixir
 defmodule PortfolioCore.Telemetry do
@@ -2790,13 +2790,13 @@ defmodule PortfolioCore.Telemetry do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/telemetry_test.exs`
+**Test file**: `../portfolio_core/test/telemetry_test.exs`
 
 ---
 
 ### Task 2: Telemetry Logger (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry/logger.ex`:
+Create `../portfolio_index/lib/portfolio_index/telemetry/logger.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Telemetry.Logger do
@@ -2860,13 +2860,13 @@ defmodule PortfolioIndex.Telemetry.Logger do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/telemetry/logger_test.exs`
+**Test file**: `../portfolio_index/test/telemetry/logger_test.exs`
 
 ---
 
 ### Task 3: LLM Telemetry Enrichment (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry/llm.ex`:
+Create `../portfolio_index/lib/portfolio_index/telemetry/llm.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Telemetry.LLM do
@@ -2903,13 +2903,13 @@ defmodule PortfolioIndex.Telemetry.LLM do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/telemetry/llm_test.exs`
+**Test file**: `../portfolio_index/test/telemetry/llm_test.exs`
 
 ---
 
 ### Task 4: Embedder Telemetry (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry/embedder.ex`:
+Create `../portfolio_index/lib/portfolio_index/telemetry/embedder.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Telemetry.Embedder do
@@ -2938,13 +2938,13 @@ defmodule PortfolioIndex.Telemetry.Embedder do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/telemetry/embedder_test.exs`
+**Test file**: `../portfolio_index/test/telemetry/embedder_test.exs`
 
 ---
 
 ### Task 5: RAG Pipeline Telemetry (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry/rag.ex`:
+Create `../portfolio_index/lib/portfolio_index/telemetry/rag.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Telemetry.RAG do
@@ -3001,13 +3001,13 @@ defmodule PortfolioIndex.Telemetry.RAG do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/telemetry/rag_test.exs`
+**Test file**: `../portfolio_index/test/telemetry/rag_test.exs`
 
 ---
 
 ### Task 6: Vector Store Telemetry (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry/vector_store.ex`:
+Create `../portfolio_index/lib/portfolio_index/telemetry/vector_store.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Telemetry.VectorStore do
@@ -3042,7 +3042,7 @@ defmodule PortfolioIndex.Telemetry.VectorStore do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/telemetry/vector_store_test.exs`
+**Test file**: `../portfolio_index/test/telemetry/vector_store_test.exs`
 
 ---
 
@@ -3050,17 +3050,17 @@ end
 
 Update existing adapter files to use the new telemetry utilities. This involves modifying:
 
-1. `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/embedder/*.ex`
+1. `../portfolio_index/lib/portfolio_index/adapters/embedder/*.ex`
    - Wrap `embed/2` and `embed_batch/2` with `Telemetry.Embedder.span/2`
 
-2. `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/vector_store/*.ex`
+2. `../portfolio_index/lib/portfolio_index/adapters/vector_store/*.ex`
    - Wrap `search/3` with `Telemetry.VectorStore.search_span/2`
    - Wrap `insert/4` with `Telemetry.VectorStore.insert_span/2`
 
-3. `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/llm/*.ex`
+3. `../portfolio_index/lib/portfolio_index/adapters/llm/*.ex`
    - Wrap `complete/2` with `Telemetry.LLM.span/2`
 
-4. `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/query_processor.ex` (from Prompt 1)
+4. `../portfolio_index/lib/portfolio_index/rag/query_processor.ex` (from Prompt 1)
    - Wrap each step with `Telemetry.RAG.step_span/3`
 
 ---
@@ -3084,13 +3084,13 @@ Before considering this prompt complete:
 
 ```bash
 # In portfolio_core
-cd /home/home/p/g/n/portfolio_core
+cd ../portfolio_core
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_index
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -3101,14 +3101,14 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_core
-Update `/home/home/p/g/n/portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioCore.Telemetry` - Telemetry event definitions and span utilities
 ```
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Telemetry.Logger` - Human-readable telemetry logger with one-line attach
@@ -3138,44 +3138,44 @@ Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.
 # Prompt 8: Collection Selector & Self-Correction Implementation
 
 ## Target Repositories
-- **portfolio_core**: `/home/home/p/g/n/portfolio_core`
-- **portfolio_index**: `/home/home/p/g/n/portfolio_index`
+- **portfolio_core**: `../portfolio_core`
+- **portfolio_index**: `../portfolio_index`
 
 ## Required Reading Before Implementation
 
 ### Reference Implementation (Arcana)
 Read these files to understand the reference implementation:
 ```
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/context.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/selector.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/selector/llm.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/searcher.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/searcher/arcana.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/answerer.ex
-/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent/answerer/llm.ex
+../portfolio_index/arcana/lib/arcana/agent.ex
+../portfolio_index/arcana/lib/arcana/agent/context.ex
+../portfolio_index/arcana/lib/arcana/agent/selector.ex
+../portfolio_index/arcana/lib/arcana/agent/selector/llm.ex
+../portfolio_index/arcana/lib/arcana/agent/searcher.ex
+../portfolio_index/arcana/lib/arcana/agent/searcher/arcana.ex
+../portfolio_index/arcana/lib/arcana/agent/answerer.ex
+../portfolio_index/arcana/lib/arcana/agent/answerer/llm.ex
 ```
 
 ### Existing Portfolio Code
 Read these files to understand existing patterns:
 ```
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategy.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/self_rag.ex
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex
-/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/reranker.ex
+../portfolio_index/lib/portfolio_index/rag/strategy.ex
+../portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex
+../portfolio_index/lib/portfolio_index/rag/strategies/self_rag.ex
+../portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex
+../portfolio_core/lib/portfolio_core/ports/reranker.ex
 ```
 
 ### Gap Analysis Documentation
 ```
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/01_agent_system.md
-/home/home/p/g/n/portfolio_index/docs/20251230/arcana_gap_analysis/05_llm_integration.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/01_agent_system.md
+../portfolio_index/docs/20251230/arcana_gap_analysis/05_llm_integration.md
 ```
 
 ### Prerequisite - Pipeline Context (from Prompt 1)
 This prompt depends on the Pipeline Context from Prompt 1:
 ```
-/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/pipeline/context.ex
+../portfolio_index/lib/portfolio_index/rag/pipeline/context.ex
 ```
 
 ---
@@ -3184,7 +3184,7 @@ This prompt depends on the Pipeline Context from Prompt 1:
 
 ### Task 1: Collection Selector Port (portfolio_core)
 
-Create `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/collection_selector.ex`:
+Create `../portfolio_core/lib/portfolio_core/ports/collection_selector.ex`:
 
 ```elixir
 defmodule PortfolioCore.Ports.CollectionSelector do
@@ -3218,13 +3218,13 @@ defmodule PortfolioCore.Ports.CollectionSelector do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_core/test/ports/collection_selector_test.exs`
+**Test file**: `../portfolio_core/test/ports/collection_selector_test.exs`
 
 ---
 
 ### Task 2: Collection Selector LLM Adapter (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/collection_selector/llm.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/collection_selector/llm.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.CollectionSelector.LLM do
@@ -3260,13 +3260,13 @@ defmodule PortfolioIndex.Adapters.CollectionSelector.LLM do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/collection_selector/llm_test.exs`
+**Test file**: `../portfolio_index/test/adapters/collection_selector/llm_test.exs`
 
 ---
 
 ### Task 3: Deterministic Collection Selector (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/collection_selector/rule_based.ex`:
+Create `../portfolio_index/lib/portfolio_index/adapters/collection_selector/rule_based.ex`:
 
 ```elixir
 defmodule PortfolioIndex.Adapters.CollectionSelector.RuleBased do
@@ -3303,13 +3303,13 @@ defmodule PortfolioIndex.Adapters.CollectionSelector.RuleBased do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/adapters/collection_selector/rule_based_test.exs`
+**Test file**: `../portfolio_index/test/adapters/collection_selector/rule_based_test.exs`
 
 ---
 
 ### Task 4: Self-Correcting Search Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/self_correcting_search.ex`:
+Create `../portfolio_index/lib/portfolio_index/rag/self_correcting_search.ex`:
 
 ```elixir
 defmodule PortfolioIndex.RAG.SelfCorrectingSearch do
@@ -3361,13 +3361,13 @@ defmodule PortfolioIndex.RAG.SelfCorrectingSearch do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/rag/self_correcting_search_test.exs`
+**Test file**: `../portfolio_index/test/rag/self_correcting_search_test.exs`
 
 ---
 
 ### Task 5: Self-Correcting Answer Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/self_correcting_answer.ex`:
+Create `../portfolio_index/lib/portfolio_index/rag/self_correcting_answer.ex`:
 
 ```elixir
 defmodule PortfolioIndex.RAG.SelfCorrectingAnswer do
@@ -3428,13 +3428,13 @@ defmodule PortfolioIndex.RAG.SelfCorrectingAnswer do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/rag/self_correcting_answer_test.exs`
+**Test file**: `../portfolio_index/test/rag/self_correcting_answer_test.exs`
 
 ---
 
 ### Task 6: Reranker Integration Module (portfolio_index)
 
-Create `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/reranker.ex`:
+Create `../portfolio_index/lib/portfolio_index/rag/reranker.ex`:
 
 ```elixir
 defmodule PortfolioIndex.RAG.Reranker do
@@ -3477,13 +3477,13 @@ defmodule PortfolioIndex.RAG.Reranker do
 end
 ```
 
-**Test file**: `/home/home/p/g/n/portfolio_index/test/rag/reranker_test.exs`
+**Test file**: `../portfolio_index/test/rag/reranker_test.exs`
 
 ---
 
 ### Task 7: Enhanced Agentic Strategy (portfolio_index)
 
-Update `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex` to integrate all new components:
+Update `../portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex` to integrate all new components:
 
 ```elixir
 # Add these new functions to the existing Agentic strategy module:
@@ -3511,7 +3511,7 @@ Enables functional composition with pipe operator.
 def with_context(ctx)
 ```
 
-**Test file**: Update `/home/home/p/g/n/portfolio_index/test/rag/strategies/agentic_test.exs`
+**Test file**: Update `../portfolio_index/test/rag/strategies/agentic_test.exs`
 
 ---
 
@@ -3535,13 +3535,13 @@ Before considering this prompt complete:
 
 ```bash
 # In portfolio_core
-cd /home/home/p/g/n/portfolio_core
+cd ../portfolio_core
 mix test
 mix credo --strict
 mix dialyzer
 
 # In portfolio_index
-cd /home/home/p/g/n/portfolio_index
+cd ../portfolio_index
 mix test
 mix credo --strict
 mix dialyzer
@@ -3552,14 +3552,14 @@ All must pass with zero warnings and zero errors.
 ## Documentation Updates
 
 ### portfolio_core
-Update `/home/home/p/g/n/portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_core/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioCore.Ports.CollectionSelector` behaviour for query routing
 ```
 
 ### portfolio_index
-Update `/home/home/p/g/n/portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
+Update `../portfolio_index/CHANGELOG.md` - add entry to version 0.3.1:
 ```markdown
 ### Added
 - `PortfolioIndex.Adapters.CollectionSelector.LLM` - LLM-based collection routing
@@ -4072,7 +4072,7 @@ Arcana.Agent.new(question, llm: llm_fn)
 
 ### portfolio_core
 
-**File**: `/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/agent.ex`
+**File**: `../portfolio_core/lib/portfolio_core/ports/agent.ex`
 
 Defines the `PortfolioCore.Ports.Agent` behaviour with:
 - `run/2` - Execute agent task
@@ -4089,7 +4089,7 @@ Defines the `PortfolioCore.Ports.Agent` behaviour with:
 
 ### portfolio_manager
 
-**File**: `/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/agent.ex`
+**File**: `../portfolio_manager/lib/portfolio_manager/agent.ex`
 
 Implements a **tool-using agent** for code analysis:
 - Session-based conversation management
@@ -4098,7 +4098,7 @@ Implements a **tool-using agent** for code analysis:
 - JSON parsing for tool calls and final answers
 - Memory tracking across iterations
 
-**File**: `/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/agent/session.ex`
+**File**: `../portfolio_manager/lib/portfolio_manager/agent/session.ex`
 
 Session management with:
 - Message history with timestamps
@@ -4107,7 +4107,7 @@ Session management with:
 - LLM message formatting
 - Token estimation
 
-**File**: `/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/agent/tool.ex`
+**File**: `../portfolio_manager/lib/portfolio_manager/agent/tool.ex`
 
 Tool framework with:
 - Tool behaviour definition
@@ -4117,37 +4117,37 @@ Tool framework with:
 
 ### portfolio_index RAG Strategies
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/hybrid.ex`
+**File**: `../portfolio_index/lib/portfolio_index/rag/strategies/hybrid.ex`
 - Combines vector and keyword search
 - Reciprocal Rank Fusion (RRF) for result merging
 - No query preprocessing
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/graph_rag.ex`
+**File**: `../portfolio_index/lib/portfolio_index/rag/strategies/graph_rag.ex`
 - Entity extraction from queries
 - Graph traversal for related entities
 - Local/Global/Hybrid search modes
 - Community-based search
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex`
+**File**: `../portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex`
 - Tool-based iterative retrieval
 - Tools: semantic_search, keyword_search, get_context
 - Agent loop with max iterations
 - Basic tool call parsing
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/self_rag.ex`
+**File**: `../portfolio_index/lib/portfolio_index/rag/strategies/self_rag.ex`
 - Retrieval need assessment
 - Self-critique with Relevance/Support/Completeness scores
 - Answer refinement based on critique
 
 ### portfolio_index Reranker Adapters
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex`
+**File**: `../portfolio_index/lib/portfolio_index/adapters/reranker/llm.ex`
 - LLM-based document reranking
 - Scores 1-10, normalizes to 0-1
 - Custom prompt templates
 - Fallback to passthrough on failure
 
-**File**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/reranker/passthrough.ex`
+**File**: `../portfolio_index/lib/portfolio_index/adapters/reranker/passthrough.ex`
 - No-op reranker for testing
 
 ---
@@ -5777,7 +5777,7 @@ Arcana uses `:telemetry.span/3` consistently across all operations, automaticall
 - **Consistent metadata**: Start and stop events share metadata patterns
 - **Exception handling**: Automatic exception event emission with stack traces
 
-**Location**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry.ex`
+**Location**: `../portfolio_index/arcana/lib/arcana/telemetry.ex`
 
 ### 2. Event Categories
 
@@ -5833,7 +5833,7 @@ All agent steps emit `:start`, `:stop`, and `:exception` events:
 
 ### 3. Built-in Logger (`Arcana.Telemetry.Logger`)
 
-**Location**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry/logger.ex`
+**Location**: `../portfolio_index/arcana/lib/arcana/telemetry/logger.ex`
 
 Provides ready-to-use telemetry logging with:
 
@@ -5856,7 +5856,7 @@ Example output:
 
 ### PortfolioCore Telemetry
 
-**Location**: `/home/home/p/g/n/portfolio_core/lib/portfolio_core/telemetry.ex`
+**Location**: `../portfolio_core/lib/portfolio_core/telemetry.ex`
 
 #### Capabilities:
 1. **`with_span` macro**: Wraps operations with start/stop/exception events
@@ -5879,7 +5879,7 @@ Example output:
 
 ### PortfolioIndex Telemetry
 
-**Location**: `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry.ex`
+**Location**: `../portfolio_index/lib/portfolio_index/telemetry.ex`
 
 #### Capabilities:
 1. **Supervisor-based**: Runs as part of application supervision tree
@@ -6123,16 +6123,16 @@ Individual adapters emit events via `:telemetry.execute/3`:
 ## Appendix: File Locations
 
 ### Arcana Files
-- `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry.ex`
-- `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/telemetry/logger.ex`
-- `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/agent.ex` (telemetry usage)
-- `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/llm.ex` (telemetry usage)
+- `../portfolio_index/arcana/lib/arcana/telemetry.ex`
+- `../portfolio_index/arcana/lib/arcana/telemetry/logger.ex`
+- `../portfolio_index/arcana/lib/arcana/agent.ex` (telemetry usage)
+- `../portfolio_index/arcana/lib/arcana/llm.ex` (telemetry usage)
 
 ### Portfolio Files
-- `/home/home/p/g/n/portfolio_core/lib/portfolio_core/telemetry.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/telemetry.ex`
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex` (example adapter)
-- `/home/home/p/g/n/portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex` (example strategy)
+- `../portfolio_core/lib/portfolio_core/telemetry.ex`
+- `../portfolio_index/lib/portfolio_index/telemetry.ex`
+- `../portfolio_index/lib/portfolio_index/adapters/llm/anthropic.ex` (example adapter)
+- `../portfolio_index/lib/portfolio_index/rag/strategies/agentic.ex` (example strategy)
 </file>
 
 <file path="07_mix_tasks.md">
@@ -6143,7 +6143,7 @@ This document analyzes the mix tasks in Arcana and compares them against the por
 ## Arcana Mix Tasks
 
 ### 1. `mix arcana.install`
-**File:** `/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.install.ex`
+**File:** `../portfolio_index/arcana/lib/mix/tasks/arcana.install.ex`
 
 A comprehensive installation task that sets up Arcana in a Phoenix application.
 
@@ -6163,7 +6163,7 @@ A comprehensive installation task that sets up Arcana in a Phoenix application.
 - `--repo` - Specify custom repo module
 
 ### 2. `mix arcana.gen.embedding_migration`
-**File:** `/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.gen.embedding_migration.ex`
+**File:** `../portfolio_index/arcana/lib/mix/tasks/arcana.gen.embedding_migration.ex`
 
 Generates a migration for updating vector column dimensions when switching embedding models.
 
@@ -6177,7 +6177,7 @@ Generates a migration for updating vector column dimensions when switching embed
 - `--dimensions` - Override auto-detected dimensions
 
 ### 3. `mix arcana.reembed`
-**File:** `/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.reembed.ex`
+**File:** `../portfolio_index/arcana/lib/mix/tasks/arcana.reembed.ex`
 
 Re-embeds all documents with the current embedding configuration.
 
@@ -6193,7 +6193,7 @@ Re-embeds all documents with the current embedding configuration.
 - `--quiet` - Suppress progress output
 
 ### 4. `mix arcana.eval.generate`
-**File:** `/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.eval.generate.ex`
+**File:** `../portfolio_index/arcana/lib/mix/tasks/arcana.eval.generate.ex`
 
 Generates synthetic test cases for retrieval evaluation.
 
@@ -6209,7 +6209,7 @@ Generates synthetic test cases for retrieval evaluation.
 - `--collection` - Limit to specific collection
 
 ### 5. `mix arcana.eval.run`
-**File:** `/home/home/p/g/n/portfolio_index/arcana/lib/mix/tasks/arcana.eval.run.ex`
+**File:** `../portfolio_index/arcana/lib/mix/tasks/arcana.eval.run.ex`
 
 Runs retrieval evaluation and reports metrics.
 
@@ -6235,7 +6235,7 @@ Runs retrieval evaluation and reports metrics.
 ### PortfolioManager Tasks
 
 #### 1. `mix portfolio.index`
-**File:** `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.index.ex`
+**File:** `../portfolio_manager/lib/mix/tasks/portfolio.index.ex`
 
 Indexes a repository for RAG queries.
 
@@ -6249,7 +6249,7 @@ Indexes a repository for RAG queries.
 - `--extensions` - File extensions to include (default: .ex,.exs,.md)
 
 #### 2. `mix portfolio.search`
-**File:** `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.search.ex`
+**File:** `../portfolio_manager/lib/mix/tasks/portfolio.search.ex`
 
 Searches portfolio content using RAG retrieval.
 
@@ -6264,7 +6264,7 @@ Searches portfolio content using RAG retrieval.
 - `--k` - Number of results (default: 10)
 
 #### 3. `mix portfolio.graph`
-**File:** `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.graph.ex`
+**File:** `../portfolio_manager/lib/mix/tasks/portfolio.graph.ex`
 
 Graph operations for portfolio analysis.
 
@@ -6278,7 +6278,7 @@ Graph operations for portfolio analysis.
 - `--language` - Dependency language
 
 #### 4. `mix portfolio.ask`
-**File:** `/home/home/p/g/n/portfolio_manager/lib/mix/tasks/portfolio.ask.ex`
+**File:** `../portfolio_manager/lib/mix/tasks/portfolio.ask.ex`
 
 Ask questions using RAG.
 
@@ -6296,7 +6296,7 @@ Ask questions using RAG.
 ### PortfolioCoder Tasks
 
 #### 1. `mix code.index`
-**File:** `/home/home/p/g/n/portfolio_coder/lib/mix/tasks/code.index.ex`
+**File:** `../portfolio_coder/lib/mix/tasks/code.index.ex`
 
 Indexes a code repository for semantic search.
 
@@ -6311,7 +6311,7 @@ Indexes a code repository for semantic search.
 - `--exclude` - Patterns to exclude
 
 #### 2. `mix code.search`
-**File:** `/home/home/p/g/n/portfolio_coder/lib/mix/tasks/code.search.ex`
+**File:** `../portfolio_coder/lib/mix/tasks/code.search.ex`
 
 Searches indexed code repositories.
 
@@ -6327,7 +6327,7 @@ Searches indexed code repositories.
 - `--file` - File pattern filter
 
 #### 3. `mix code.ask`
-**File:** `/home/home/p/g/n/portfolio_coder/lib/mix/tasks/code.ask.ex`
+**File:** `../portfolio_coder/lib/mix/tasks/code.ask.ex`
 
 Ask questions about indexed code.
 
@@ -6340,7 +6340,7 @@ Ask questions about indexed code.
 - `--stream` - Stream response
 
 #### 4. `mix code.deps`
-**File:** `/home/home/p/g/n/portfolio_coder/lib/mix/tasks/code.deps.ex`
+**File:** `../portfolio_coder/lib/mix/tasks/code.deps.ex`
 
 Analyze code dependencies.
 
@@ -6525,7 +6525,7 @@ Arcana provides a unified, Ecto-backed document management system with built-in 
 
 ### Maintenance Features
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/maintenance.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/maintenance.ex`
 
 Arcana provides production-ready maintenance functions callable from releases:
 
@@ -6547,7 +6547,7 @@ Arcana provides production-ready maintenance functions callable from releases:
 
 ### Rewriters
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/rewriters.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/rewriters.ex`
 
 LLM-based query rewriting helpers:
 
@@ -6570,7 +6570,7 @@ LLM-based query rewriting helpers:
 
 ### Parser
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/parser.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/parser.ex`
 
 File parsing with format detection:
 
@@ -6589,7 +6589,7 @@ File parsing with format detection:
 
 ### Document Model
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/document.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/document.ex`
 
 Ecto schema for documents:
 
@@ -6618,7 +6618,7 @@ Key features:
 
 ### Collection Model
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/collection.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/collection.ex`
 
 Ecto schema for document collections:
 
@@ -6639,7 +6639,7 @@ Key features:
 
 ### Chunk Model
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana/chunk.ex`
+**File**: `../portfolio_index/arcana/lib/arcana/chunk.ex`
 
 Ecto schema for vector chunks:
 
@@ -6663,7 +6663,7 @@ Key features:
 
 ### Main Module Integration
 
-**File**: `/home/home/p/g/n/portfolio_index/arcana/lib/arcana.ex`
+**File**: `../portfolio_index/arcana/lib/arcana.ex`
 
 Unified API with:
 - `ingest/2` and `ingest_file/2` for document ingestion
@@ -6681,7 +6681,7 @@ Unified API with:
 
 ### portfolio_core
 
-**DocumentStore Port** (`/home/home/p/g/n/portfolio_core/lib/portfolio_core/ports/document_store.ex`):
+**DocumentStore Port** (`../portfolio_core/lib/portfolio_core/ports/document_store.ex`):
 - Behaviour definition only (no implementation)
 - CRUD operations: `store`, `get`, `delete`, `list`
 - Metadata search via `search_metadata`
@@ -6689,27 +6689,27 @@ Unified API with:
 
 ### portfolio_index
 
-**DocumentStore Postgres Adapter** (`/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/document_store/postgres.ex`):
+**DocumentStore Postgres Adapter** (`../portfolio_index/lib/portfolio_index/adapters/document_store/postgres.ex`):
 - Raw SQL-based implementation
 - Content-addressable storage (SHA256 hashing)
 - Store namespace isolation via `store_id`
 - No Ecto schema (uses raw Postgrex queries)
 - Additional helpers: `exists_by_hash?`, `get_by_hash`
 
-**Ingestion Pipeline** (`/home/home/p/g/n/portfolio_index/lib/portfolio_index/pipelines/ingestion.ex`):
+**Ingestion Pipeline** (`../portfolio_index/lib/portfolio_index/pipelines/ingestion.ex`):
 - Broadway-based file processing
 - FileProducer for file discovery
 - Basic file type detection
 - Chunking integration with Recursive chunker
 - No document status tracking
 
-**Embedding Pipeline** (`/home/home/p/g/n/portfolio_index/lib/portfolio_index/pipelines/embedding.ex`):
+**Embedding Pipeline** (`../portfolio_index/lib/portfolio_index/pipelines/embedding.ex`):
 - Broadway-based embedding generation
 - ETS-based internal queuing
 - Rate limiting via Hammer
 - Batch storage to vector store
 
-**Chunker** (`/home/home/p/g/n/portfolio_index/lib/portfolio_index/adapters/chunker/recursive.ex`):
+**Chunker** (`../portfolio_index/lib/portfolio_index/adapters/chunker/recursive.ex`):
 - Format-aware splitting (17+ formats via Separators module)
 - Configurable size function (character or token-based)
 - Overlap support
@@ -6717,14 +6717,14 @@ Unified API with:
 
 ### portfolio_manager
 
-**RAG Module** (`/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/rag.ex`):
+**RAG Module** (`../portfolio_manager/lib/portfolio_manager/rag.ex`):
 - Strategy-based retrieval (hybrid, self_rag, graph_rag, agentic)
 - Manifest-driven configuration
 - Basic streaming support (`stream_query`, `stream_search`)
 - Repository indexing (`index_repo`)
 - No query rewriting
 
-**Pipeline Module** (`/home/home/p/g/n/portfolio_manager/lib/portfolio_manager/pipeline.ex`):
+**Pipeline Module** (`../portfolio_manager/lib/portfolio_manager/pipeline.ex`):
 - DAG-based orchestration
 - Dependency resolution
 - Parallel execution
